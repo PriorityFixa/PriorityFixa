@@ -7,7 +7,7 @@
   <title>PriorityFixa | Websites with M-Pesa checkout for coaches, trainers and events</title>
   <meta name="description" content="PriorityFixa builds websites in Nairobi that take M-Pesa payments for coaches, trainers, speakers, events, schools, churches and small shops. See working samples.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0e2150">
+  <meta name="theme-color" content="#020b20">
 
   <meta property="og:title" content="PriorityFixa | Websites with M-Pesa checkout">
   <meta property="og:description" content="Websites that take M-Pesa payments for coaches, trainers, speakers and events. Built in Nairobi.">
@@ -26,28 +26,23 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <link rel="stylesheet" href="css/style.css">
+  <!-- Motion and automation add-on: loads after your stylesheet and does not change its colours or layout -->
+  <link rel="stylesheet" href="css/effects.css">
 </head>
 
 <body>
 
-  <!-- Ambient effects -->
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <div class="aurora" aria-hidden="true">
-    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-  </div>
-  <div class="grid-overlay" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="page-glow glow-one" aria-hidden="true"></div>
 
   <!-- HEADER -->
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="#top" aria-label="PriorityFixa home">
         <img src="images/logotransp.png" alt="PriorityFixa" class="brand-logo" width="300" height="300">
-        <span class="brand-text">Priority<b>Fixa</b></span>
       </a>
 
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
 
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
@@ -70,23 +65,19 @@
     <section class="hero section" id="home">
       <div class="container hero-grid">
 
-        <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="live-dot" aria-hidden="true"></span> Websites and M-Pesa checkout &middot; Nairobi</p>
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Websites and M-Pesa checkout &middot; Nairobi</p>
 
-          <h1 class="reveal">
-            Websites that take <span class="nowrap">M-Pesa</span> payments for
-            <span class="sr-only">coaches, trainers and speakers.</span>
-            <span class="rotator" aria-hidden="true"><span class="rotator-word">coaches.</span></span>
-          </h1>
+          <h1>Websites that take <span class="nowrap">M-Pesa</span> payments for <span>coaches, trainers and speakers.</span></h1>
 
-          <p class="hero-text reveal delay-1">
+          <p class="hero-text">
             Sell your sessions, courses and event tickets on one page.
             People pay with M-Pesa on their phone, the money goes straight
             to your Paybill or Till, and you get an email for every order.
           </p>
 
-          <div class="hero-actions reveal delay-2">
-            <a href="#samples" class="btn btn-primary magnetic">
+          <div class="hero-actions">
+            <a href="#samples" class="btn btn-primary">
               Try a working sample
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
@@ -96,91 +87,49 @@
             </a>
           </div>
 
-          <ul class="hero-facts reveal delay-3">
+          <ul class="hero-facts">
             <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> M-Pesa prompt on the buyer's phone</li>
             <li><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Paid into your own Paybill, Till or Paystack</li>
             <li><i class="fa-solid fa-ticket" aria-hidden="true"></i> Event tickets emailed with a QR code</li>
           </ul>
         </div>
 
-        <!-- Hero visual: an auto-playing walkthrough of the checkout. -->
-        <div class="hero-visual reveal delay-2" role="img" aria-label="Animated example of the M-Pesa checkout on a phone: the buyer enters their number, approves the M-Pesa prompt and sees the payment received">
-          <div class="phone-wrap tilt">
-            <div class="phone">
-              <div class="phone-notch"></div>
-              <div class="phone-screen" data-demo data-step="0">
-                <div class="phone-status"><span>9:41</span><span><i class="fa-solid fa-signal"></i> <i class="fa-solid fa-battery-three-quarters"></i></span></div>
-                <p class="phone-label">Your order</p>
-                <div class="phone-item">
-                  <span>Leadership workshop<br><small>Standard ticket &times; 1</small></span>
-                  <strong>KES 2,500</strong>
-                </div>
-                <div class="phone-item">
-                  <span>1-to-1 coaching session</span>
-                  <strong>KES 4,000</strong>
-                </div>
-                <div class="phone-total">
-                  <span>Total</span>
-                  <strong>KES 6,500</strong>
-                </div>
-                <div class="phone-field">
-                  <small>M-Pesa phone number</small>
-                  <span class="phone-input"><span data-type>07XX XXX XXX</span><i class="caret"></i></span>
-                </div>
-                <div class="phone-pay">
-                  <span class="pay-label">Pay with M-Pesa</span>
-                  <span class="pay-wait"><span class="spinner"></span> Check your phone&hellip;</span>
-                </div>
-
-                <div class="phone-stk">
-                  <div class="stk-card">
-                    <p class="stk-title"><i class="fa-solid fa-sim-card"></i> M-PESA</p>
-                    <p>Pay <b>KES 6,500</b> to <b>YOUR BUSINESS</b>?</p>
-                    <div class="stk-pin"><span></span><span></span><span></span><span></span></div>
-                    <div class="stk-ok">OK</div>
-                  </div>
-                </div>
-
-                <div class="phone-done">
-                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                  <span>Payment received<br><small data-receipt>Receipt number shown here</small></span>
-                </div>
+        <!-- Hero visual: the checkout from the Speakers sample.
+             You can swap this for a real phone screenshot:
+             <img src="images/checkout-phone.png" alt="M-Pesa checkout on a phone"> -->
+        <div class="hero-visual reveal delay" role="img" aria-label="Example of the M-Pesa checkout on a phone">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <p class="phone-label">Your order</p>
+              <div class="phone-item">
+                <span>Leadership workshop<br><small>Standard ticket &times; 1</small></span>
+                <strong>KES 2,500</strong>
+              </div>
+              <div class="phone-item">
+                <span>1-to-1 coaching session</span>
+                <strong>KES 4,000</strong>
+              </div>
+              <div class="phone-total">
+                <span>Total</span>
+                <strong>KES 6,500</strong>
+              </div>
+              <div class="phone-field">
+                <small>M-Pesa phone number</small>
+                <span>07XX XXX XXX</span>
+              </div>
+              <div class="phone-pay">Pay with M-Pesa</div>
+              <div class="phone-done">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>Payment received<br><small>Receipt number shown here</small></span>
               </div>
             </div>
-            <div class="float-chip chip-a"><i class="fa-solid fa-envelope-circle-check"></i> Order email sent</div>
-            <div class="float-chip chip-b"><i class="fa-solid fa-qrcode"></i> Ticket + QR code</div>
           </div>
           <p class="hero-visual-note">Prices shown are examples.</p>
         </div>
 
       </div>
     </section>
-
-    <!-- WHO IT'S FOR (marquee) -->
-    <div class="marquee" aria-label="Who we build for">
-      <div class="marquee-track">
-        <ul>
-          <li><i class="fa-solid fa-user-tie"></i> Coaches</li>
-          <li><i class="fa-solid fa-chalkboard-user"></i> Trainers</li>
-          <li><i class="fa-solid fa-microphone"></i> Speakers</li>
-          <li><i class="fa-solid fa-ticket"></i> Events</li>
-          <li><i class="fa-solid fa-school"></i> Schools</li>
-          <li><i class="fa-solid fa-church"></i> Churches</li>
-          <li><i class="fa-solid fa-store"></i> Small shops</li>
-          <li><i class="fa-solid fa-book-open"></i> Courses</li>
-        </ul>
-        <ul aria-hidden="true">
-          <li><i class="fa-solid fa-user-tie"></i> Coaches</li>
-          <li><i class="fa-solid fa-chalkboard-user"></i> Trainers</li>
-          <li><i class="fa-solid fa-microphone"></i> Speakers</li>
-          <li><i class="fa-solid fa-ticket"></i> Events</li>
-          <li><i class="fa-solid fa-school"></i> Schools</li>
-          <li><i class="fa-solid fa-church"></i> Churches</li>
-          <li><i class="fa-solid fa-store"></i> Small shops</li>
-          <li><i class="fa-solid fa-book-open"></i> Courses</li>
-        </ul>
-      </div>
-    </div>
 
 
     <!-- SERVICES -->
@@ -197,7 +146,7 @@
         </div>
 
         <div class="services-grid services-grid-3">
-          <article class="service-card spot reveal">
+          <article class="service-card reveal">
             <div class="service-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
             <h3>Websites and landing pages</h3>
             <p>
@@ -206,7 +155,7 @@
             </p>
           </article>
 
-          <article class="service-card spot featured reveal delay-1">
+          <article class="service-card featured reveal delay-1">
             <div class="service-icon orange-icon"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></div>
             <h3>M-Pesa checkout</h3>
             <p>
@@ -216,7 +165,7 @@
             </p>
           </article>
 
-          <article class="service-card spot reveal delay-2">
+          <article class="service-card reveal delay-2">
             <div class="service-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
             <h3>Event registration and tickets</h3>
             <p>
@@ -243,30 +192,26 @@
         </div>
 
         <div class="samples-grid">
-          <a class="sample-card sample-featured sample-blue spot tilt reveal" href="https://priorityfixa.github.io/Packages/starter/" target="_blank" rel="noopener">
+          <a class="sample-card sample-featured sample-blue reveal" href="https://priorityfixa.github.io/Packages/starter/" target="_blank" rel="noopener">
             <span class="sample-tag">Start here</span>
-            <span class="sample-icon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i></span>
             <h3>Speakers, coaches and trainers</h3>
             <p>One page for your events, sessions, courses, downloads and booking deposits, all paid by M-Pesa.</p>
             <span class="sample-link">Open sample <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
           </a>
 
-          <a class="sample-card sample-yellow spot tilt reveal delay-1" href="https://priorityfixa.github.io/Packages/grow/" target="_blank" rel="noopener">
-            <span class="sample-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span>
+          <a class="sample-card sample-yellow reveal delay-1" href="https://priorityfixa.github.io/Packages/grow/" target="_blank" rel="noopener">
             <h3>Events</h3>
             <p>Ticket types, seats left, registration and checkout. Tickets are emailed with a QR code.</p>
             <span class="sample-link">Open sample <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
           </a>
 
-          <a class="sample-card sample-mint spot tilt reveal delay-2" href="https://priorityfixa.github.io/Packages/automate/" target="_blank" rel="noopener">
-            <span class="sample-icon"><i class="fa-solid fa-school" aria-hidden="true"></i></span>
+          <a class="sample-card sample-mint reveal delay-2" href="https://priorityfixa.github.io/Packages/automate/" target="_blank" rel="noopener">
             <h3>Schools and churches</h3>
             <p>Fees and giving matched to the right student or fund, with part payments and reports for the bursar or treasurer.</p>
             <span class="sample-link">Open sample <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
           </a>
 
-          <a class="sample-card sample-lilac spot tilt reveal delay-3" href="https://priorityfixa.github.io/Packages/stall/" target="_blank" rel="noopener">
-            <span class="sample-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+          <a class="sample-card sample-lilac reveal delay-3" href="https://priorityfixa.github.io/Packages/stall/" target="_blank" rel="noopener">
             <h3>Stalls and small shops</h3>
             <p>Customers pick what they need and pay by M-Pesa, and you see every order in one place.</p>
             <span class="sample-link">Open sample <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
@@ -291,10 +236,10 @@
         <!-- Empowered Teachers Forum -->
         <article class="featured-project project-etf reveal">
           <div class="project-showcase">
-            <div class="project-browser tilt">
+            <div class="project-browser">
               <div class="browser-top">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
-                <div class="browser-url"><i class="fa-solid fa-lock" aria-hidden="true"></i> empowerteacher.com</div>
+                <div class="browser-url">empowerteacher.com</div>
               </div>
               <div class="project-screenshot-placeholder">
                 <img src="images/etf.png" alt="Empowered Teachers Forum website" loading="lazy">
@@ -336,10 +281,10 @@
         <!-- Sakwa Wangara -->
         <article class="featured-project project-sakwa reveal">
           <div class="project-showcase">
-            <div class="project-browser tilt">
+            <div class="project-browser">
               <div class="browser-top">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
-                <div class="browser-url"><i class="fa-solid fa-lock" aria-hidden="true"></i> priorityfixa.github.io/SakwaWangara</div>
+                <div class="browser-url">priorityfixa.github.io/SakwaWangara</div>
               </div>
               <div class="project-screenshot-placeholder">
                 <img src="images/sakwawangara.png" alt="Sakwa Wangara website" loading="lazy">
@@ -389,28 +334,23 @@
         </div>
 
         <div class="process-line">
-          <div class="process-track" aria-hidden="true"><span></span></div>
           <article class="process-step reveal">
             <div class="process-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
-            <p class="process-num">01</p>
             <h3>We talk</h3>
             <p>You tell us what you sell or run, and who your customers are.</p>
           </article>
           <article class="process-step reveal delay-1">
             <div class="process-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
-            <p class="process-num">02</p>
             <h3>You send the details</h3>
             <p>Your text, photos, prices, and your Paybill, Till or Paystack account.</p>
           </article>
-          <article class="process-step reveal delay-2">
+          <article class="process-step active reveal delay-2">
             <div class="process-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
-            <p class="process-num">03</p>
             <h3>We build and test</h3>
             <p>You get a preview link and we test payments with you before launch.</p>
           </article>
           <article class="process-step reveal delay-3">
             <div class="process-icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div>
-            <p class="process-num">04</p>
             <h3>You go live</h3>
             <p>Your site is live and we help you through the support period.</p>
           </article>
@@ -434,7 +374,7 @@
         <div class="trust-strip reveal">
           <div class="trust-item">
             <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-            <span>Live in as little as <b data-count="7">7</b> days</span>
+            <span>Live in as little as 7 days</span>
           </div>
           <div class="trust-item">
             <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
@@ -448,7 +388,7 @@
 
         <div class="pricing-grid">
 
-          <article class="pricing-card spot reveal">
+          <article class="pricing-card reveal">
             <div class="pricing-top">
               <p class="package-label">Starter</p>
               <h3>Get online</h3>
@@ -456,7 +396,7 @@
                 A simple website so people can find you, see what you
                 offer and get in touch.
               </p>
-              <div class="package-price">From KES <span data-count="15000">15,000</span></div>
+              <div class="package-price">From KES 15,000</div>
               <p class="package-note">One-time setup &middot; hosting and domain extra</p>
             </div>
             <ul class="package-features">
@@ -474,8 +414,8 @@
             </a>
           </article>
 
-          <article class="pricing-card pricing-featured spot reveal delay-1">
-            <div class="popular-badge"><i class="fa-solid fa-star" aria-hidden="true"></i> Best for coaches and trainers</div>
+          <article class="pricing-card pricing-featured reveal delay-1">
+            <div class="popular-badge">Best for coaches and trainers</div>
             <div class="pricing-top">
               <p class="package-label">Grow</p>
               <h3>Take payments and registrations</h3>
@@ -483,7 +423,7 @@
                 Sell sessions, courses and event tickets, or sign people
                 up for workshops, with M-Pesa built in.
               </p>
-              <div class="package-price">From KES <span data-count="30000">30,000</span></div>
+              <div class="package-price">From KES 30,000</div>
               <p class="package-note">One-time setup &middot; payment and hosting fees extra</p>
             </div>
             <ul class="package-features">
@@ -496,13 +436,13 @@
               <li><i class="fa-solid fa-check" aria-hidden="true"></i> A list of everyone who paid or signed up</li>
               <li><i class="fa-solid fa-check" aria-hidden="true"></i> 30 days of support</li>
             </ul>
-            <a href="https://wa.me/254739685458?text=Hi%2C%20I%27m%20interested%20in%20the%20Grow%20package." class="btn btn-primary package-btn magnetic" target="_blank" rel="noopener">
+            <a href="https://wa.me/254739685458?text=Hi%2C%20I%27m%20interested%20in%20the%20Grow%20package." class="btn btn-primary package-btn" target="_blank" rel="noopener">
               Ask about Grow
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
           </article>
 
-          <article class="pricing-card spot reveal delay-2">
+          <article class="pricing-card reveal delay-2">
             <div class="pricing-top">
               <p class="package-label">Automate</p>
               <h3>Collect from many people</h3>
@@ -510,7 +450,7 @@
                 For schools, churches and groups that collect fees or
                 giving from many people and need to keep track.
               </p>
-              <div class="package-price">From KES <span data-count="55000">55,000</span></div>
+              <div class="package-price">From KES 55,000</div>
               <p class="package-note">Final price depends on what you need</p>
             </div>
             <ul class="package-features">
@@ -554,7 +494,6 @@
           <div class="about-photo about-photo-empty" aria-hidden="true">
             <i class="fa-solid fa-user"></i>
           </div>
-          <div class="about-ring" aria-hidden="true"></div>
         </div>
 
         <div class="about-copy reveal delay-1">
@@ -587,7 +526,7 @@
 
     <!-- CONTACT -->
     <section class="section cta-section" id="contact">
-      <div class="container cta-box spot reveal">
+      <div class="container cta-box reveal">
         <div>
           <p class="eyebrow">Contact</p>
           <h2>Tell us what you want to sell</h2>
@@ -598,7 +537,7 @@
         </div>
 
         <div class="cta-contact">
-          <a class="btn btn-primary btn-whatsapp magnetic" href="https://wa.me/254739685458?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="https://wa.me/254739685458?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             Message us on WhatsApp
           </a>
@@ -618,7 +557,6 @@
     <div class="container footer-main">
       <a class="brand footer-brand" href="#top" aria-label="PriorityFixa home">
         <img src="images/logotransp.png" alt="PriorityFixa" class="footer-logo" width="300" height="300" loading="lazy">
-        <span class="brand-text">Priority<b>Fixa</b></span>
       </a>
 
       <div class="footer-links">
@@ -644,18 +582,12 @@
     </div>
 
     <div class="container copyright">
-      &copy; <span data-year>2026</span> PriorityFixa &middot; Nairobi, Kenya
+      &copy; 2026 PriorityFixa &middot; Nairobi, Kenya
     </div>
   </footer>
 
-  <!-- Floating actions -->
-  <a class="fab-whatsapp" href="https://wa.me/254739685458?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Message PriorityFixa on WhatsApp">
-    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-  </a>
-  <button class="to-top" type="button" aria-label="Back to top">
-    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
-  </button>
-
   <script src="js/script.js" defer></script>
+  <!-- Motion and automation add-on -->
+  <script src="js/effects.js" defer></script>
 </body>
 </html>
