@@ -1,0 +1,127 @@
+/* ==========================================================================
+   PriorityFixa — motion and automation add-on
+   Load AFTER css/style.css. Everything here is additive: it adds new
+   elements (prefixed fx-) and motion, and does not change the colours,
+   fonts, spacing or layout set in style.css.
+   ========================================================================== */
+
+:root {
+  --fx-accent: #ff7a1a;
+  --fx-mpesa: #16a34a;
+  --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Scroll progress bar ---------- */
+.fx-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1000; pointer-events: none;
+}
+.fx-progress span {
+  display: block; height: 100%;
+  background: var(--fx-accent);
+  transform-origin: 0 50%; transform: scaleX(var(--fx-p, 0));
+}
+
+/* ---------- Header gets a shadow once you scroll ---------- */
+.site-header.fx-scrolled { box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.55); }
+
+/* ---------- Menu link for the section on screen ---------- */
+.main-nav a.fx-active:not(.nav-cta) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  text-decoration-color: var(--fx-accent);
+}
+
+/* ---------- Checkout demo inside the phone ---------- */
+.phone-screen.fx-demo { position: relative; overflow: hidden; }
+
+.fx-caret {
+  display: none; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.1em;
+  background: currentColor; animation: fx-blink 0.9s steps(1) infinite;
+}
+@keyframes fx-blink { 50% { opacity: 0; } }
+.fx-demo[data-fx-step="1"] .fx-caret { display: inline-block; }
+
+.fx-demo .phone-field { transition: box-shadow 0.3s; }
+.fx-demo[data-fx-step="1"] .phone-field { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.35); }
+
+.fx-demo .phone-pay { transition: scale 0.2s var(--fx-ease), opacity 0.3s; }
+.fx-demo[data-fx-step="2"] .phone-pay { scale: 0.96; }
+.fx-pay-wait { display: none; align-items: center; justify-content: center; gap: 8px; }
+.fx-demo[data-fx-step="2"] .fx-pay-label,
+.fx-demo[data-fx-step="3"] .fx-pay-label { display: none; }
+.fx-demo[data-fx-step="2"] .fx-pay-wait,
+.fx-demo[data-fx-step="3"] .fx-pay-wait { display: inline-flex; }
+.fx-spinner {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: fx-spin 0.8s linear infinite;
+}
+@keyframes fx-spin { to { rotate: 360deg; } }
+
+/* M-Pesa prompt that pops up over the screen */
+.fx-stk {
+  position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 18px;
+  background: rgba(8, 15, 35, 0.55);
+  opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
+}
+.fx-stk-card {
+  width: 100%; padding: 16px; border-radius: 14px; text-align: center;
+  background: #ffffff; color: #0f1b3d; font-size: 0.9rem; line-height: 1.45;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.55);
+  scale: 0.88; transition: scale 0.4s var(--fx-spring);
+}
+.fx-stk-card p { margin: 0 0 6px; }
+.fx-stk-title { font-weight: 700; letter-spacing: 0.08em; color: var(--fx-mpesa); }
+.fx-stk-pin { display: flex; justify-content: center; gap: 10px; margin: 10px 0 12px; }
+.fx-stk-pin span {
+  width: 11px; height: 11px; border-radius: 50%; border: 2px solid #b6c1d6;
+  transition: background 0.15s, border-color 0.15s;
+}
+.fx-stk-pin span.on { background: #0f1b3d; border-color: #0f1b3d; }
+.fx-stk-ok {
+  padding: 8px; border-radius: 9px; font-weight: 700; color: #fff; background: var(--fx-mpesa);
+  transition: scale 0.15s;
+}
+.fx-stk-ok.press { scale: 0.94; }
+.fx-demo[data-fx-step="3"] .fx-stk { opacity: 1; visibility: visible; }
+.fx-demo[data-fx-step="3"] .fx-stk-card { scale: 1; }
+
+/* "Payment received" appears at the end (its space is kept, so nothing jumps) */
+.fx-demo .phone-done { transition: opacity 0.45s var(--fx-ease), translate 0.45s var(--fx-spring); }
+.fx-demo:not([data-fx-step="4"]) .phone-done { opacity: 0; translate: 0 10px; }
+.fx-demo[data-fx-step="4"] .phone-done i { animation: fx-pop 0.55s var(--fx-spring); }
+@keyframes fx-pop { from { scale: 0; } to { scale: 1; } }
+
+/* ---------- Count-up numbers keep a steady width ---------- */
+.fx-count { font-variant-numeric: tabular-nums; }
+
+/* ---------- Floating WhatsApp and back-to-top ---------- */
+.fx-fab, .fx-top {
+  position: fixed; right: 20px; z-index: 900; display: grid; place-items: center;
+  border-radius: 50%; border: 0; cursor: pointer; text-decoration: none;
+  transition: opacity 0.3s, translate 0.4s var(--fx-spring), scale 0.3s var(--fx-spring);
+}
+.fx-fab {
+  bottom: 20px; width: 56px; height: 56px; font-size: 1.6rem; color: #fff; background: #25d366;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.5);
+}
+.fx-fab::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366;
+  animation: fx-ping 2.4s ease-out infinite;
+}
+@keyframes fx-ping { from { scale: 1; opacity: 0.8; } to { scale: 1.7; opacity: 0; } }
+.fx-fab:hover { scale: 1.07; }
+.fx-top {
+  bottom: 88px; width: 44px; height: 44px; font-size: 1rem; color: #0f1b3d; background: #fff;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  opacity: 0; translate: 0 14px; pointer-events: none;
+}
+.fx-top.show { opacity: 1; translate: 0 0; pointer-events: auto; }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-fab::after, .fx-caret, .fx-spinner { animation: none; }
+  .fx-progress { display: none; }
+}
