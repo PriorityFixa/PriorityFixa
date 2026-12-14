@@ -1,43 +1,12 @@
 /* =========================================================
    PRIORITYFIXA AGENCY
-   =========================================================
 
-   TYPOGRAPHY
-   ─────────────────────────────────────────────────────────
-   Syne    → Brand / headings / display typography
-   DM Sans → Body / navigation / buttons / UI
+   Typography (loaded by the Google Fonts link in index.html):
+   Source Serif 4 -> headings
+   IBM Plex Sans  -> body, navigation, buttons
 
-   IMPORTANT:
-   Fonts are loaded here so typography remains consistent
-   even if another stylesheet or cached CSS is interfering.
-
-   BRAND
-   ─────────────────────────────────────────────────────────
-   Deep Navy
-   Electric Blue
-   Orange
-   Gold
-
-   FEATURED PROJECTS
-   ─────────────────────────────────────────────────────────
-   Empowered Teachers Forum → Green / Gold
-   Sakwa Wangara            → Charcoal / Brass
+   Brand: deep navy, electric blue, orange, gold
 ========================================================= */
-
-
-/* =========================================================
-   FONT LOADING
-   ========================================================= */
-
-/*
-   Load the fonts directly from this stylesheet.
-
-   display=swap prevents invisible text while the font loads.
-*/
-
-/*@import url(
-  "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Syne:wght@400;500;600;700;800&display=swap"
-);
 
 
 /* =========================================================
@@ -117,13 +86,13 @@
   ======================================================= */
 
   --font-head:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif;
 
   --font-body:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif;
 }
@@ -158,7 +127,7 @@ body {
   */
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 
@@ -234,7 +203,7 @@ a,
 nav {
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 }
@@ -252,10 +221,10 @@ h5,
 h6 {
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-weight: 800;
 
@@ -285,10 +254,10 @@ h6 {
 .dash-content h3 {
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 }
 
 
@@ -498,10 +467,10 @@ select:focus-visible {
   text-decoration: none;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 }
 
 .brand-logo {
@@ -546,7 +515,7 @@ select:focus-visible {
     rgba(255,255,255,.68);
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 
@@ -618,7 +587,7 @@ select:focus-visible {
     #fff !important;
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 
@@ -688,7 +657,7 @@ select:focus-visible {
     var(--gold);
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 
@@ -714,10 +683,10 @@ select:focus-visible {
   margin-bottom: 20px;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     clamp(40px, 5vw, 68px);
@@ -747,7 +716,7 @@ select:focus-visible {
     var(--muted);
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 
@@ -787,7 +756,7 @@ select:focus-visible {
   border-radius: 8px;
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 
@@ -928,10 +897,10 @@ select:focus-visible {
     25px;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     clamp(48px,6vw,82px);
@@ -970,7 +939,7 @@ select:focus-visible {
     var(--muted);
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 
@@ -1031,10 +1000,10 @@ select:focus-visible {
     var(--orange);
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     21px;
@@ -1049,7 +1018,7 @@ select:focus-visible {
     var(--muted-soft);
 
   font-family:
-    "DM Sans",
+    "IBM Plex Sans",
     Arial,
     sans-serif !important;
 
@@ -1337,10 +1306,10 @@ select:focus-visible {
     24px;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     clamp(25px,3vw,38px);
@@ -1798,10 +1767,10 @@ select:focus-visible {
     rgba(255,255,255,.45);
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     11px;
@@ -1998,10 +1967,10 @@ select:focus-visible {
     rgba(255,255,255,.14);
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     22px;
@@ -2016,10 +1985,10 @@ select:focus-visible {
     15px;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     24px;
@@ -2209,10 +2178,10 @@ select:focus-visible {
     7px 0 8px;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     19px;
@@ -2641,10 +2610,10 @@ select:focus-visible {
     #fff;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     clamp(22px,3vw,34px);
@@ -2730,10 +2699,10 @@ select:focus-visible {
     #fff;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     14px;
@@ -2771,10 +2740,10 @@ select:focus-visible {
     #fff;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     clamp(36px,4vw,56px);
@@ -3089,10 +3058,10 @@ select:focus-visible {
     14px;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     28px;
@@ -3131,10 +3100,10 @@ select:focus-visible {
     #fff;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     28px;
@@ -3399,10 +3368,10 @@ select:focus-visible {
     rgba(255,255,255,.42);
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     11px;
@@ -3475,10 +3444,10 @@ select:focus-visible {
     18px;
 
   font-family:
-    "Syne",
-    "Arial Black",
-    Arial,
-    sans-serif !important;
+    "Source Serif 4",
+    Georgia,
+    "Times New Roman",
+    serif !important;
 
   font-size:
     clamp(38px,4vw,60px);
@@ -4551,7 +4520,7 @@ select:focus-visible {
   background: #ffffff;
   color: #14181f;
   text-align: left;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "IBM Plex Sans", Arial, sans-serif;
   font-size: 0.85rem;
 }
 
@@ -4835,4 +4804,50 @@ select:focus-visible {
   .hero-copy h1 {
     max-width: none;
   }
+}
+
+
+/* =========================================================
+   Typography: IBM Plex Sans for text, Source Serif 4 for
+   headings. Serif headings read best at normal spacing and
+   a medium weight, so the old tight spacing is undone.
+   ========================================================= */
+
+h1, h2, h3, h4, h5, h6,
+.section-heading h2,
+.hero h1,
+.hero .hero-copy h1,
+.service-card h3,
+.project-information h3,
+.pricing-top h3,
+.package-price,
+.cta-box h2,
+.sample-card h3,
+.process-step h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero .hero-copy h1 {
+  line-height: 1.08;
+}
+
+.section-heading h2,
+.cta-box h2 {
+  line-height: 1.12;
+}
+
+.package-price {
+  font-family: "IBM Plex Sans", Arial, sans-serif !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.phone-screen {
+  font-family: "IBM Plex Sans", Arial, sans-serif;
+}
+
+.hero .hero-copy h1 .nowrap {
+  white-space: nowrap;
+  color: inherit;
 }
