@@ -11,6 +11,23 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const WHATSAPP = 'https://wa.me/254739685458?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20for%20my%20business.';
 
+  /* ---------- Safety net: never leave the page blank ----------
+     style.css hides .reveal sections until js/script.js adds "visible".
+     If script.js is missing or stops with an error, show every section
+     straight away instead of leaving the page empty. */
+  const showAll = () => document.querySelectorAll('.reveal:not(.visible)').forEach((el) => el.classList.add('visible'));
+  window.addEventListener('error', (e) => {
+    if (e.filename && /\/js\/script\.js/.test(e.filename)) showAll();
+  });
+  setTimeout(() => {
+    // 2 seconds in: if something on screen is still hidden, script.js did not do its job.
+    const stuck = Array.from(document.querySelectorAll('.reveal:not(.visible)')).some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < innerHeight && r.bottom > 0 && getComputedStyle(el).opacity === '0';
+    });
+    if (stuck) showAll();
+  }, 2000);
+
   /* ---------- Injected helpers: progress bar, WhatsApp button, back to top ---------- */
   const progress = document.createElement('div');
   progress.className = 'fx-progress';
