@@ -1,0 +1,48 @@
+/* Service pages. Loads after style.css and effects.css and reuses their colours. */
+
+.page-hero { padding: 150px 0 50px; }
+.page-hero h1 {
+  max-width: 900px;
+  margin-bottom: 22px;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.page-hero .lead { max-width: 700px; margin: 0 0 30px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+.page-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.crumbs { margin-bottom: 26px; color: var(--muted); font-size: 14px; }
+.crumbs a { color: var(--blue-light); }
+.crumbs a:hover { text-decoration: underline; }
+
+.page-body { padding: 10px 0 80px; }
+.page-body .container > section { max-width: 780px; margin-bottom: 56px; }
+.page-body h2 { margin-bottom: 18px; font-size: clamp(27px, 3.2vw, 36px); font-weight: 600; line-height: 1.2; }
+.page-body h3 { margin-bottom: 8px; font-size: 21px; font-weight: 600; line-height: 1.3; }
+.page-body p, .page-body li { color: rgba(243, 245, 248, .8); font-size: 17px; line-height: 1.75; }
+.page-body p { margin: 0 0 18px; }
+.page-body ul, .page-body ol { margin: 0 0 18px; padding-left: 24px; }
+.page-body li { margin-bottom: 10px; }
+.page-body li::marker { color: var(--orange); }
+.page-body strong { color: var(--white); }
+.page-body section a:not(.btn) { color: var(--blue-light); text-decoration: underline; text-underline-offset: 3px; }
+.page-body .faq + .faq { margin-top: 28px; }
+
+.table-wrap { margin-bottom: 18px; overflow-x: auto; }
+.page-body table { width: 100%; border-collapse: collapse; }
+.page-body th, .page-body td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 16px; line-height: 1.55; }
+.page-body th { color: var(--white); font-weight: 600; }
+.page-body td { color: rgba(243, 245, 248, .8); }
+
+.footer-services { margin-top: 26px; }
+.footer-services a, .footer-links a { color: rgba(255, 255, 255, .7); font-size: 13px; }
+
+@media (max-width: 600px) {
+  .page-hero { padding: 120px 0 36px; }
+  .page-hero .lead { font-size: 17px; }
+  .page-body { padding-bottom: 40px; }
+  .page-body th, .page-body td { padding-right: 10px; font-size: 14px; }
+}
+
+/* Client screenshots have width/height set to reserve space; keep their real proportions */
+.project-screenshot-placeholder img { height: auto; }
