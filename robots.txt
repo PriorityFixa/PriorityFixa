@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /packages/admin/
 
 Sitemap: https://priorityfixa.com/sitemap.xml
