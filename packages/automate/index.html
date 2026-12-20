@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School fees and church giving by M-Pesa | PriorityFixa sample</title>
+    <meta name="description" content="A sample of school fees and church giving paid by M-Pesa, matched to the right student or fund, with reports for the bursar or treasurer.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Motion add-on: animations only, no layout changes -->
+    <link rel="stylesheet" href="css/effects.css">
+    <!-- Motion add-on (runs after the page is read; only watches and animates) -->
+    <script src="js/effects.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="#top" class="brand">Hillcrest Community</a>
+        <nav class="main-nav">
+            <a href="../index.html">&larr; All options</a>
+            <a href="#fees">Pay fees</a>
+            <a href="#give">Give</a>
+            <a href="#reports">Reports</a>
+            <a href="https://wa.me/254739685458" class="btn btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+        </nav>
+    </header>
+
+    <div class="demo-banner">
+        <span class="demo-badge">Sample</span>
+        <p>A made-up school and church, connected to M-Pesa in test mode. No real money moves, and the students and amounts are not real.</p>
+    </div>
+
+    <main id="top">
+
+        <section class="section">
+            <h1>Fees and giving, matched to the right person</h1>
+            <p class="lead">
+                Parents pay school fees against a student's record. Members give to the
+                fund they choose. Every payment then shows up in the bursar's or
+                treasurer's report.
+            </p>
+            <div class="actions">
+                <a href="#fees" class="btn btn-primary">Pay school fees</a>
+                <a href="#give" class="btn btn-secondary">Give to a fund</a>
+                <a href="#reports" class="btn btn-secondary">See the report</a>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="fees">
+            <h2>Pay school fees</h2>
+            <p>Find the student by admission number and first name, see the balance, and pay all of it or part of it.</p>
+
+            <div class="panel">
+                <form id="lookup-form" class="lookup-form">
+                    <div class="form-group">
+                        <label for="adm-input">Admission number</label>
+                        <input type="text" id="adm-input" placeholder="ADM-1001" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adm-name">Student's first name</label>
+                        <input type="text" id="adm-name" placeholder="Wanjiku" autocomplete="off" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Find student</button>
+                </form>
+                <p class="hint" id="lookup-message" role="status">Sample students to try: ADM-1001 Wanjiku, ADM-1002 Brian or ADM-1003 Faith.</p>
+            </div>
+
+            <div class="panel student-card" id="student-card" hidden>
+                <dl>
+                    <dt>Student</dt><dd id="st-name"></dd>
+                    <dt>Class</dt><dd id="st-grade"></dd>
+                    <dt>Term</dt><dd id="st-term"></dd>
+                    <dt>Fee for the term</dt><dd id="st-fee"></dd>
+                    <dt>Paid so far</dt><dd id="st-paid"></dd>
+                    <dt>Balance</dt><dd id="st-balance"></dd>
+                </dl>
+            </div>
+
+            <form class="panel" id="fees-form" hidden>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fees-payer">Your name</label>
+                        <input type="text" id="fees-payer" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fees-phone">M-Pesa phone number</label>
+                        <input type="tel" id="fees-phone" placeholder="07XXXXXXXX" autocomplete="tel" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="fees-amount">Amount to pay (KES)</label>
+                        <div class="row">
+                            <input type="number" id="fees-amount" min="1" step="1" required>
+                            <button type="button" class="btn btn-secondary btn-small" id="fees-full">Pay full balance</button>
+                        </div>
+                    </div>
+                    <div class="form-group full">
+                        <label for="fees-email">Email for your receipt (optional)</label>
+                        <input type="email" id="fees-email" autocomplete="email" placeholder="you@example.com">
+                    </div>
+                    <div class="full">
+                        <p class="privacy-note full">We use your name, phone number and email only to process this payment and send your receipt. See our <a href="privacy.html">privacy notice</a>.</p>
+                    <button type="submit" class="btn btn-primary" id="fees-submit">Pay with M-Pesa</button>
+                    </div>
+                    <div class="pay-status full" id="fees-status" role="status" aria-live="polite" hidden></div>
+                </div>
+            </form>
+
+            <p class="hint" id="fees-done" hidden>These fees are paid in full.</p>
+        </section>
+
+        <section class="section" id="give">
+            <h2>Give to a fund</h2>
+            <p>Choose where your gift should go. It is recorded under that fund.</p>
+
+            <form class="panel" id="give-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="give-name">Your name</label>
+                        <input type="text" id="give-name" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="give-phone">M-Pesa phone number</label>
+                        <input type="tel" id="give-phone" placeholder="07XXXXXXXX" autocomplete="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="give-fund">Fund</label>
+                        <select id="give-fund"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="give-amount">Amount (KES)</label>
+                        <input type="number" id="give-amount" min="1" step="1" required>
+                    </div>
+                    <div class="form-group full">
+                        <label for="give-email">Email for your receipt (optional)</label>
+                        <input type="email" id="give-email" autocomplete="email" placeholder="you@example.com">
+                    </div>
+                    <div class="full">
+                        <p class="privacy-note full">We use your name, phone number and email only to process this payment and send your receipt. See our <a href="privacy.html">privacy notice</a>.</p>
+                    <button type="submit" class="btn btn-primary" id="give-submit">Give with M-Pesa</button>
+                    </div>
+                    <div class="pay-status full" id="give-status" role="status" aria-live="polite" hidden></div>
+                </div>
+            </form>
+        </section>
+
+        <section class="section section-alt" id="reports">
+            <h2>What the bursar or treasurer sees</h2>
+            <p>Every confirmed payment lands here. The report is private, so enter the access code to open it.</p>
+
+            <form class="panel" id="report-form">
+                <div class="lookup-form">
+                    <div class="form-group">
+                        <label for="report-token">Access code</label>
+                        <input type="password" id="report-token" autocomplete="off" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary" id="report-load">Open report</button>
+                </div>
+                <p class="hint" id="report-message" role="status">Only the bursar or treasurer has this code.</p>
+            </form>
+
+            <div id="report-area" hidden>
+
+            <div class="report-head"><h3>Totals</h3></div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Category</th><th class="num">Collected</th></tr></thead>
+                    <tbody id="summary-body"></tbody>
+                </table>
+            </div>
+
+            <div class="report-head">
+                <h3>Payments</h3>
+                <button type="button" class="btn btn-secondary btn-small" id="export-payments">Download as CSV</button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Date</th><th>Paid by</th><th>Category</th><th>Details</th><th>Receipt</th><th class="num">Amount</th></tr></thead>
+                    <tbody id="payments-body"></tbody>
+                </table>
+            </div>
+
+            <div class="report-head">
+                <h3>Fees still owed</h3>
+                <button type="button" class="btn btn-secondary btn-small" id="export-outstanding">Download as CSV</button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Admission no.</th><th>Student</th><th>Class</th><th class="num">Fee</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead>
+                    <tbody id="outstanding-body"></tbody>
+                </table>
+            </div>
+            </div>
+        </section>
+
+        <section class="section" id="how-it-works">
+            <h2>How it works</h2>
+
+            <!-- EDIT: make sure each point matches how you actually set things up. -->
+            <div class="trust-list">
+                <div>
+                    <h3>Matched to the right person</h3>
+                    <p>Each fee payment is recorded against the student, and each gift against the fund chosen, so balances and totals stay correct.</p>
+                </div>
+                <div>
+                    <h3>Money goes to you</h3>
+                    <p>Payments go straight to your own M-Pesa Paybill, Till or Paystack account. PriorityFixa never holds the money.</p>
+                </div>
+                <div>
+                    <h3>What we need from you</h3>
+                    <p>Your list of students or members, your fee structure and funds, and your Paybill, Till or Paystack account.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="contact">
+            <h2>Run a school or a church?</h2>
+            <p>Tell us how many families or members pay, and what you collect. We will tell you what the setup would look like.</p>
+            <div class="actions">
+                <a class="btn btn-primary" target="_blank" rel="noopener"
+                   href="https://wa.me/254739685458?text=Hi%2C%20I%20would%20like%20to%20set%20up%20fees%20or%20giving%20by%20M-Pesa%20for%20my%20school%20or%20church.">Message us on WhatsApp</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>PriorityFixa Business System</p>
+        <p>Fees and giving by M-Pesa · Nairobi, Kenya</p>
+        <p><a href="privacy.html">Privacy</a></p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

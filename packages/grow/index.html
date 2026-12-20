@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events and tickets</title>
+    <meta name="description" content="Upcoming events and trainings by Amani Wanjiru in Nairobi. Choose a ticket and pay by M-Pesa.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Motion add-on: animations only, no layout changes -->
+    <link rel="stylesheet" href="css/effects.css">
+
+    <script src="config/business.js"></script>
+    <script src="config/branding.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/whatsapp.js"></script>
+    <script src="js/catalogue.js"></script>
+    <!-- Motion add-on (runs after the page is read; only watches and animates) -->
+    <script src="js/effects.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="brand">
+            <span id="business-name">Amani Wanjiru</span>
+        </a>
+        <nav class="main-nav">
+            <a href="../index.html">&larr; All options</a>
+            <a href="index.html#upcoming">Events</a>
+            <a href="cart.html">Cart <span id="cart-count">0</span></a>
+            <a href="https://wa.me/254739685458" class="btn add-to-cart">WhatsApp</a>
+        </nav>
+    </header>
+
+    <div class="demo-banner">
+        <span class="demo-badge">Sample</span>
+        <p>A made-up organiser, connected to M-Pesa in test mode. No real money moves, and the events are not real.</p>
+    </div>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Upcoming events and trainings</h1>
+                <p class="hero-sub">
+                    Choose your ticket, pay by M-Pesa, and see your confirmation as soon
+                    as the payment goes through.
+                </p>
+                <div class="hero-actions">
+                    <a href="#next-event" class="btn add-to-cart">See the next event</a>
+                    <a href="#past" class="btn btn-secondary">Past events</a>
+                </div>
+            </div>
+            <div class="hero-media">
+                <img src="https://images.pexels.com/photos/29708260/pexels-photo-29708260.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="Speaker on stage at a conference">
+            </div>
+        </section>
+
+        <!-- Next event spotlight: filled in by js/events.js with the soonest upcoming event -->
+        <section class="next-event-section" id="next-event" aria-label="Next event" hidden></section>
+
+        <section class="onepage-section onepage-section-alt" id="upcoming">
+            <h2>Upcoming events</h2>
+            <div id="upcoming-events-list" class="event-grid"></div>
+        </section>
+
+        <section class="onepage-section" id="how-tickets-work">
+            <h2>How tickets work</h2>
+
+            <!-- EDIT: make sure each point matches how you actually set things up. -->
+            <div class="trust-list">
+                <div>
+                    <h3>Choose a ticket</h3>
+                    <p>Pick the ticket type and how many you need. Seats left are shown for each type.</p>
+                </div>
+                <div>
+                    <h3>Pay by M-Pesa</h3>
+                    <p>A prompt goes to your phone. Payments go straight to the organiser's own account, not through PriorityFixa.</p>
+                </div>
+                <div>
+                    <h3>Get confirmed</h3>
+                    <p>Your M-Pesa receipt number appears as soon as the payment goes through. If it fails, you can try again.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="onepage-section onepage-section-alt" id="past">
+            <h2>Past events</h2>
+            <div id="past-events-list" class="event-grid"></div>
+        </section>
+
+        <section class="onepage-section" id="faq">
+            <h2>Questions</h2>
+
+            <!-- EDIT: set your own refund policy. -->
+            <div class="faq">
+                <details>
+                    <summary>How do I pay?</summary>
+                    <p>Choose a ticket and continue to payment. A prompt appears on your phone: enter your M-Pesa PIN to finish.</p>
+                </details>
+                <details>
+                    <summary>What if my payment fails?</summary>
+                    <p>You can try again from the same page. A ticket is only confirmed once the payment goes through.</p>
+                </details>
+                <details>
+                    <summary>Can I get a refund?</summary>
+                    <p>Refunds are handled by the organiser. Message us on WhatsApp and we will help.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="onepage-section onepage-section-alt" id="enquiry">
+            <h2>Have a question first?</h2>
+            <p>Send an enquiry and get a reply within one business day.</p>
+
+            <form id="enquiry-form" class="checkout-form-container">
+
+                <div class="form-group">
+                    <label for="enquiry-name">Full name</label>
+                    <input type="text" id="enquiry-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="enquiry-phone">Phone number</label>
+                    <input type="tel" id="enquiry-phone" placeholder="07XXXXXXXX" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="enquiry-email">Email address</label>
+                    <input type="email" id="enquiry-email" placeholder="you@example.com">
+                </div>
+
+                <div class="form-group full">
+                    <label for="enquiry-message">Message</label>
+                    <textarea id="enquiry-message" rows="4"></textarea>
+                </div>
+
+                <div class="form-footer full">
+                    <button type="submit" class="btn add-to-cart">Send enquiry</button>
+                    <p class="enquiry-note">This opens WhatsApp with your enquiry already filled in.</p>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p><span id="footer-business-name">Amani Wanjiru</span></p>
+        <p>Speaking, coaching &amp; workshops · Nairobi, Kenya</p>
+        <p><a href="privacy.html">Privacy</a></p>
+    </footer>
+
+    <a href="https://wa.me/254739685458" class="whatsapp-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
