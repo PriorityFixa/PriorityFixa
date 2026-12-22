@@ -48,145 +48,97 @@
 .project-screenshot-placeholder img { height: auto; }
 
 /* =========================================================
-   Easy-to-scan layout: picture beside the page title, icon cards,
-   numbered steps, price cards and questions that open on tap.
+   Picture journeys: four small phones showing the steps someone
+   takes. A row on a computer, two by two on a phone. No script:
+   the example buttons on the M-Pesa page are radio buttons.
 ========================================================= */
-
-/* Page title with a picture beside it */
-.page-hero-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 60px; align-items: center; }
-.hero-shot { margin: 0; text-align: center; }
-.hero-shot .phone { width: min(300px, 100%); margin-inline: auto; }
-.hero-shot .phone-item strong { white-space: nowrap; }
-.nowrap { white-space: nowrap; }
-h1 .nowrap { font-family: inherit !important; }
-.hero-shot figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
-.shot-frame { width: min(280px, 100%); height: 440px; margin-inline: auto; padding: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .12); border-radius: 36px; background: #0b1630; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
-.shot-frame img { width: 100%; height: 100%; border-radius: 27px; object-fit: cover; object-position: top; }
-.check-card { width: min(330px, 100%); margin-inline: auto; padding: 26px; border-radius: 24px; background: #fff; color: #14181f; text-align: left; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
-.check-card p { margin: 0 0 14px; font-size: 19px; font-weight: 700; }
-.check-card ul { margin: 0; padding: 0; list-style: none; }
-.check-card li { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid #eceff2; font-weight: 600; }
-.check-card i { width: 22px; color: #c94f00; text-align: center; }
-
-/* Sections use the full width; plain paragraphs stay a comfortable length */
-.scan .container > section { max-width: none; margin-bottom: 72px; }
-.scan .container > section:last-child { margin-bottom: 0; }
-.scan .container > section > p { max-width: 720px; }
-
-/* Icon cards and numbered steps */
-.page-body .tiles, .page-body .steps, .page-body .ticks { margin: 0 0 20px; padding: 0; list-style: none; }
-.tiles, .steps { display: grid; gap: 16px; }
-.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.page-body .tiles > li, .page-body .steps > li { position: relative; margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); font-size: 16px; line-height: 1.55; }
-.page-body .tiles strong { display: block; margin-bottom: 6px; font-size: 18px; line-height: 1.3; }
-.tile-icon { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 18px; border-radius: 13px; background: rgba(0, 183, 255, .1); color: var(--blue-light); font-size: 19px; }
-.steps { counter-reset: step; }
-.steps > li { counter-increment: step; }
-.steps > li::after { content: counter(step); position: absolute; top: 24px; right: 24px; color: var(--orange); font: 600 30px/46px "Source Serif 4", Georgia, serif; }
-.steps .tile-icon { background: rgba(255, 122, 24, .12); color: var(--orange); }
-
-/* Tick lists */
-.page-body .ticks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 36px; }
-.page-body .ticks li { display: flex; gap: 12px; margin: 0; font-size: 16px; line-height: 1.55; }
-.ticks i { flex: none; margin-top: 5px; color: #60d9a0; font-size: 15px; }
-
-/* One-line highlight */
-.page-body .callout { display: flex; gap: 14px; max-width: 820px; padding: 18px 20px; border-radius: 16px; background: rgba(0, 183, 255, .08); line-height: 1.55; }
-.callout i { flex: none; margin-top: 4px; color: var(--blue-light); }
-
-/* Two options side by side */
-.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
-.compare > div, .price-card { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
-.page-body .compare p, .page-body .price-card p { margin: 0; font-size: 16px; line-height: 1.6; }
-.compare .compare-pick, .price-card.price-pick { border-color: rgba(255, 122, 24, .5); background: rgba(255, 122, 24, .06); }
-
-/* Prices */
-.price-cards { display: grid; gap: 16px; margin-bottom: 20px; }
-.price-card > strong { display: block; margin-bottom: 12px; font-size: 25px; line-height: 1.25; }
-.price-card > span { display: block; margin-top: 16px; color: #8fe5bd; font-size: 15px; }
-.price-card > span i { margin-right: 6px; }
-.cost-box { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 48px; align-items: center; padding: 30px; border: 1px solid rgba(255, 122, 24, .35); border-radius: 24px; background: rgba(255, 122, 24, .06); }
-.cost-price strong { display: block; font-size: 32px; line-height: 1.2; }
-.cost-price > span { display: block; max-width: 260px; margin-top: 6px; color: var(--muted); font-size: 15px; }
-.page-body .cost-box .ticks { grid-template-columns: 1fr; gap: 10px; margin: 0; }
-.page-body .cost-box > p { grid-column: 1 / -1; margin: 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
-
-/* Websites we built */
-.work-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.page-body section .work-cards a { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: rgba(243, 245, 248, .8); text-decoration: none; }
-.page-body section .work-cards a:hover { border-color: rgba(0, 183, 255, .4); }
-.work-cards img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
-.work-cards a > span { display: block; padding: 20px 24px 24px; font-size: 16px; line-height: 1.55; }
-.work-cards strong { display: block; margin-bottom: 4px; font-size: 19px; }
-
-/* Questions that open on tap. The answers stay in the page for Google. */
-.scan .faq, .scan .faq + .faq { max-width: 820px; margin: 0 0 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
-.scan .faq summary { cursor: pointer; list-style: none; }
-.scan .faq summary::-webkit-details-marker { display: none; }
-.scan .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 20px; border-radius: 16px; }
-.scan .faq h3 { margin: 0; font-size: 19px; }
-.scan .faq summary::after { content: "+"; flex: none; color: var(--orange); font: 400 28px/1 "IBM Plex Sans", Arial, sans-serif; }
-.scan .faq[open] summary::after { content: "\2212"; }
-.scan .faq > p { margin: 0; padding: 0 20px 20px; font-size: 16px; line-height: 1.65; }
-summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-
-/* Phones showing a payment for different kinds of business.
-   Side by side on a computer; swipe sideways on a phone. */
-.page-body .pay-strip { display: grid; gap: 28px 20px; margin: 0 0 14px; padding: 0; list-style: none; }
-.pay-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.pay-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.page-body .pay-strip > li { margin: 0; }
-.page-body .pay-strip h3 { color: var(--white); margin: 18px 0 4px; font-size: 19px; }
-.page-body .pay-strip > li > p { margin: 0; font-size: 15px; line-height: 1.5; }
-.page-body .pay-note { margin: 0; color: var(--muted); font-size: 14px; }
-.pay-phone { max-width: 250px; padding: 9px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 32px; background: #0b1630; box-shadow: 0 20px 50px rgba(0, 0, 0, .4); }
-.pay-screen { display: flex; flex-direction: column; height: 372px; overflow: hidden; border-radius: 24px; background: #fff; color: #14181f; }
-.pay-top { flex: none; display: flex; align-items: center; justify-content: center; width: 100%; height: 112px; object-fit: cover; color: #14181f; font-size: 44px; }
+.page-body .container > .trip { max-width: none; }
+.page-body .journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 44px; margin: 0 0 18px; padding: 0; list-style: none; }
+.page-body .journey > li { position: relative; margin: 0; font-size: 16px; line-height: 1.5; }
+.journey > li:not(:last-child) > .pay-phone::after { content: "\2192"; position: absolute; top: 118px; right: -35px; color: var(--orange); font-size: 26px; line-height: 1; }
+.pay-phone { padding: 7px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 26px; background: #0b1630; }
+.pay-screen { display: grid; height: 236px; overflow: hidden; border-radius: 20px; background: #fff; color: #14181f; }
+.pay-view { display: flex; flex-direction: column; grid-area: 1 / 1; min-width: 0; padding-bottom: 12px; }
+.step-text { display: flex; gap: 10px; margin-top: 12px; }
+.step-text .nowrap { white-space: nowrap; }
+.step-text b { flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--orange-light); color: #14181f; font-size: 14px; }
+.pay-top { flex: none; display: flex; align-items: center; justify-content: center; width: 100%; height: 76px; object-fit: cover; object-position: 50% 15%; font-size: 32px; }
 .pay-blue { background: #c9dcff; }
 .pay-mint { background: #bff0dc; }
 .pay-yellow { background: #ffe58a; }
 .pay-lilac { background: #ddd0ff; }
-.page-body .pay-screen p { margin: 0 14px; color: #14181f; font-size: 14px; line-height: 1.35; }
-.page-body .pay-screen .pay-title { margin: 14px 14px 6px; font-size: 16px; font-weight: 700; }
-.page-body .pay-screen .pay-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eceff2; }
-.pay-row b { white-space: nowrap; }
+.page-body .journey .pay-view p { margin: 0 12px; color: #14181f; font-size: 13px; line-height: 1.35; }
+.page-body .journey .pay-view .pay-title { margin: 10px 12px 2px; font-size: 14px; font-weight: 700; }
+.page-body .journey .pay-view .pay-row { display: flex; justify-content: space-between; gap: 6px; padding: 5px 0; border-bottom: 1px solid #eceff2; }
+.page-body .pay-row strong { color: #14181f; white-space: nowrap; }
 .pay-row i, .pay-ok i { color: #0c7a4f; }
-.page-body .pay-screen .pay-btn { margin: auto 14px 16px; padding: 11px 8px; border-radius: 999px; background: #111; color: #fff; font-weight: 700; text-align: center; }
-.page-body .pay-screen .pay-ok { display: flex; align-items: center; gap: 9px; margin: auto 12px 14px; padding: 10px; border-radius: 13px; background: #bff0dc; font-weight: 600; }
-.pay-ok small { display: block; color: #2f4a3f; font-size: 12px; font-weight: 400; }
-.page-body .pay-screen .pay-qr { margin: auto; font-size: 82px; line-height: 1; }
-.pay-pin { display: grid; gap: 7px; margin: auto 14px; padding: 16px 12px; border-radius: 14px; background: #eef1f5; font-size: 14px; text-align: center; }
-.pay-pin b { color: #0c7a4f; font-size: 16px; }
-.pay-pin i { padding: 7px; border-radius: 8px; background: #fff; font-size: 20px; font-style: normal; line-height: 1; }
-.page-body .pay-screen .pay-chat { margin: 8px 34px 0 12px; padding: 10px 12px; border-radius: 4px 14px 14px; background: #eef1f5; }
-.page-body .pay-screen .pay-reply { margin: 10px 12px 0 34px; border-radius: 14px 4px 14px 14px; background: #c9f2d9; }
+.page-body .journey .pay-view .pay-btn { margin: auto 12px 0; padding: 8px 4px; border-radius: 999px; background: #111; color: #fff; font-weight: 700; text-align: center; }
+.page-body .journey .pay-view .pay-ok { display: flex; align-items: center; gap: 7px; margin: auto 10px 0; padding: 8px; border-radius: 11px; background: #bff0dc; font-weight: 600; }
+.page-body .journey .pay-view .pay-qr { margin: auto; font-size: 62px; line-height: 1; }
+.pay-pin { display: grid; gap: 6px; margin: auto 12px; padding: 14px 8px; border-radius: 14px; background: #e9edf2; font-size: 13px; line-height: 1.35; text-align: center; }
+.page-body .pay-pin strong { color: #0c7a4f; font-size: 15px; }
+.pay-pin em { padding: 7px; border-radius: 8px; background: #fff; font-size: 16px; font-style: normal; font-weight: 700; line-height: 1.1; }
+.page-body .journey .pay-view .pay-chat { margin: 14px 10px 0 26px; padding: 9px 10px; border-radius: 13px 3px 13px 13px; background: #c9f2d9; }
+.page-body .trip > .pay-note { margin-bottom: 12px; color: var(--muted); font-size: 14px; }
+
+/* Example buttons */
+.trip { position: relative; }
+.trip > input { position: absolute; top: 60px; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.pay-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.pay-tabs label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.pay-tabs label:hover { border-color: var(--orange); }
+.pay-tabs ~ .journey .pay-view:not(:only-child) { visibility: hidden; }
+.trip > input:nth-of-type(1):checked ~ .journey .pay-view:nth-child(1):not(:only-child),
+.trip > input:nth-of-type(2):checked ~ .journey .pay-view:nth-child(2):not(:only-child),
+.trip > input:nth-of-type(3):checked ~ .journey .pay-view:nth-child(3):not(:only-child),
+.trip > input:nth-of-type(4):checked ~ .journey .pay-view:nth-child(4):not(:only-child),
+.trip > input:nth-of-type(5):checked ~ .journey .pay-view:nth-child(5):not(:only-child) { visibility: visible; }
+.trip > input:nth-of-type(1):checked ~ .pay-tabs label:nth-child(1),
+.trip > input:nth-of-type(2):checked ~ .pay-tabs label:nth-child(2),
+.trip > input:nth-of-type(3):checked ~ .pay-tabs label:nth-child(3),
+.trip > input:nth-of-type(4):checked ~ .pay-tabs label:nth-child(4),
+.trip > input:nth-of-type(5):checked ~ .pay-tabs label:nth-child(5) { border-color: var(--orange-light); background: var(--orange-light); color: #14181f; }
+.trip > input:nth-of-type(1):focus-visible ~ .pay-tabs label:nth-child(1),
+.trip > input:nth-of-type(2):focus-visible ~ .pay-tabs label:nth-child(2),
+.trip > input:nth-of-type(3):focus-visible ~ .pay-tabs label:nth-child(3),
+.trip > input:nth-of-type(4):focus-visible ~ .pay-tabs label:nth-child(4),
+.trip > input:nth-of-type(5):focus-visible ~ .pay-tabs label:nth-child(5) { outline: 3px solid var(--white); outline-offset: 3px; }
+
+/* Questions that open on tap. The answers stay in the page for Google. */
+.page-body details.faq, .page-body details.faq + .faq { margin: 0; border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 10px 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.page-body .faq summary h3 { margin: 0; font-size: 19px; }
+.faq summary::after { content: "+"; flex: none; color: var(--orange); font-size: 27px; line-height: 1; }
+.faq[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.page-body .faq > p { padding-bottom: 6px; }
 
 @media (max-width: 1000px) {
-  .page-body .pay-strip { display: flex; gap: 18px; margin-inline: -20px; padding: 0 20px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; }
-  .page-body .pay-strip > li { flex: 0 0 230px; scroll-snap-align: start; }
+  .page-body .journey { gap: 20px 14px; }
+  .journey > li:not(:last-child) > .pay-phone::after { content: none; }
+}
+@media (max-width: 700px) {
+  .page-body .journey { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .page-body .pay-row strong { white-space: normal; text-align: right; }
+  .page-body .journey .pay-view .pay-btn { margin-inline: 8px; }
 }
 @media (max-width: 600px) {
-  .page-body .pay-strip { margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; }
-}
-
-@media (max-width: 1000px) {
-  .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 760px) {
-  .page-hero-split { grid-template-columns: 1fr; gap: 36px; }
-  .shot-frame { width: 240px; height: 330px; }
-  .scan .container > section:not(:last-child) { margin-bottom: 52px; }
-  .cols-2, .cols-3, .cols-4, .compare, .work-cards, .cost-box, .page-body .ticks { grid-template-columns: 1fr; }
-  .tiles, .steps { gap: 10px; }
-  .page-body .tiles > li, .page-body .steps > li { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 16px; }
-  .page-body .tiles > li:not(:has(strong)) { align-items: center; }
-  .tile-icon { flex: none; width: 40px; height: 40px; margin: 0; font-size: 17px; }
-  .page-body .tiles strong { margin-bottom: 2px; font-size: 17px; }
-  .steps > li::after { content: none; }
-  .steps .tile-icon i { display: none; }
-  .steps .tile-icon::before { content: counter(step); font: 600 21px/1 "Source Serif 4", Georgia, serif; }
-  .cost-box { padding: 22px; }
+  .compact .page-hero { padding: 100px 0 30px; }
+  .compact .page-hero h1 { margin-bottom: 14px; }
+  .compact .page-hero .lead { margin-bottom: 20px; line-height: 1.55; }
+  .compact .crumbs { margin-bottom: 16px; }
+  .compact .page-body { padding-bottom: 10px; }
+  .compact .page-body .container > section { margin-bottom: 36px; }
+  .compact .page-body h2 { margin-bottom: 12px; }
+  .compact .page-body p, .compact .page-body li { font-size: 16px; line-height: 1.55; }
+  .compact .page-body p, .compact .page-body ul, .compact .page-body ol { margin-bottom: 12px; }
+  .compact .page-body li { margin-bottom: 7px; }
+  .compact .page-body .journey > li { margin: 0; font-size: 15px; line-height: 1.4; }
+  .pay-screen { height: 218px; }
+  .pay-top { height: 66px; }
+  .step-text { gap: 8px; margin-top: 10px; }
+  .step-text b { width: 24px; height: 24px; }
 }
