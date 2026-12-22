@@ -4610,9 +4610,15 @@ select:focus-visible {
   }
 }
 
-/* Services: three cards */
-.services-grid-3 {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+/* Services: four cards, in a row, two by two, or stacked on phones */
+.services-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1100px) {
+  .services-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .services-grid-4 { grid-template-columns: 1fr; }
 }
 
 /* Samples section */
