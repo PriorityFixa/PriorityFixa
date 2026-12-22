@@ -1,0 +1,3 @@
+# Keep notes for the site owner off the live site.
+exclude:
+  - README.md
