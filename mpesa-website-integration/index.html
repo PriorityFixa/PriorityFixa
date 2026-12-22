@@ -102,9 +102,10 @@
   <main>
 
     <div class="page-hero">
-      <div class="container">
+      <div class="container page-hero-split">
+        <div>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <span aria-current="page">M-Pesa website integration</span></nav>
-        <h1>M-Pesa integration for your website</h1>
+        <h1><span class="nowrap">M-Pesa</span> integration for your website</h1>
         <p class="lead">Your customer enters their phone number, approves the M-Pesa prompt and the order is paid. The money goes straight to your own account, and you get an email for every order.</p>
         <div class="page-actions">
           <a class="btn btn-primary" href="https://wa.me/254739685458?text=Hi%2C%20I%27d%20like%20to%20take%20M-Pesa%20payments%20on%20my%20website." target="_blank" rel="noopener">
@@ -116,6 +117,37 @@
             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
           </a>
         </div>
+        </div>
+        <div class="hero-shot" role="img" aria-label="Example of the M-Pesa checkout on a phone">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <p class="phone-label">Your order</p>
+              <div class="phone-item">
+                <span>Leadership workshop<br><small>Standard ticket &times; 1</small></span>
+                <strong>KES 2,500</strong>
+              </div>
+              <div class="phone-item">
+                <span>1-to-1 coaching session</span>
+                <strong>KES 4,000</strong>
+              </div>
+              <div class="phone-total">
+                <span>Total</span>
+                <strong>KES 6,500</strong>
+              </div>
+              <div class="phone-field">
+                <small>M-Pesa phone number</small>
+                <span>07XX XXX XXX</span>
+              </div>
+              <div class="phone-pay">Pay with M-Pesa</div>
+              <div class="phone-done">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>Payment received<br><small>Receipt number shown here</small></span>
+              </div>
+            </div>
+          </div>
+          <p class="hero-visual-note">Prices shown are examples.</p>
+        </div>
       </div>
     </div>
 
@@ -123,62 +155,70 @@
       <div class="container">
         <section>
           <h2>How paying with M-Pesa on your site works</h2>
-          <ol>
-            <li>The customer picks what they want and enters their M-Pesa number.</li>
-            <li>A payment prompt appears on their phone, showing the amount. This is often called an STK push.</li>
-            <li>They enter their M-Pesa PIN on their own phone. Your website never sees the PIN.</li>
-            <li>Your site records the order as paid, and you get an email.</li>
+          <ol class="steps cols-4">
+            <li><span class="tile-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><div><strong>The customer picks what they want</strong> and enters their M-Pesa number.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span><div><strong>A payment prompt appears on their phone,</strong> showing the amount. This is often called an STK push.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span><div><strong>They enter their M-Pesa PIN</strong> on their own phone. Your website never sees the PIN.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i></span><div><strong>Your site records the order as paid,</strong> and you get an email.</div></li>
           </ol>
-          <p>Nobody has to copy a Paybill number, type an amount or send you a screenshot of the confirmation message.</p>
+          <p class="callout"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i><span>Nobody has to copy a Paybill number, type an amount or send you a screenshot of the confirmation message.</span></p>
         </section>
 
         <section>
           <h2>Paybill, Till or Paystack?</h2>
           <p>We connect the checkout to an account in your name. We never hold your money.</p>
-          <div class="table-wrap"><table>
-            <thead><tr><th scope="col">Option</th><th scope="col">Often suits</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Till (Buy Goods)</th><td>Shops and service businesses where each payment is for one purchase.</td></tr>
-              <tr><th scope="row">Paybill</th><td>Schools, churches and groups that need an account number with each payment.</td></tr>
-              <tr><th scope="row">Paystack</th><td>Businesses that want to take cards as well as M-Pesa through one provider.</td></tr>
-            </tbody>
-          </table></div>
-          <p>Not sure which you need? Tell us what you sell and we will talk it through before you apply for anything.</p>
+          <ul class="tiles cols-3">
+            <li><span class="tile-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span><div><strong>Till (Buy Goods)</strong> Shops and service businesses where each payment is for one purchase.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span><div><strong>Paybill</strong> Schools, churches and groups that need an account number with each payment.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-credit-card" aria-hidden="true"></i></span><div><strong>Paystack</strong> Businesses that want to take cards as well as M-Pesa through one provider.</div></li>
+          </ul>
+          <p class="callout"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Not sure which you need? Tell us what you sell and we will talk it through before you apply for anything.</span></p>
         </section>
 
         <section>
           <h2>What you can sell</h2>
-          <ul>
-            <li>Coaching sessions, courses and downloads. See <a href="../websites-for-coaches-and-trainers/">websites for coaches and trainers</a>.</li>
-            <li>Event tickets with QR codes. See <a href="../sell-event-tickets-mpesa/">selling event tickets with M-Pesa</a>.</li>
-            <li>School fees and giving. See <a href="../school-fees-and-church-giving/">school fees and church giving</a>.</li>
-            <li>Products from a stall or small shop, and booking deposits.</li>
+          <ul class="tiles cols-4">
+            <li><span class="tile-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span><div><strong>Coaching sessions, courses and downloads</strong> <a href="../websites-for-coaches-and-trainers/">Websites for coaches and trainers</a></div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span><div><strong>Event tickets with QR codes</strong> <a href="../sell-event-tickets-mpesa/">Selling event tickets with <span class="nowrap">M-Pesa</span></a></div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-school" aria-hidden="true"></i></span><div><strong>School fees and giving</strong> <a href="../school-fees-and-church-giving/">School fees and church giving</a></div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span><div><strong>Products and deposits</strong> From a stall or small shop, and booking deposits.</div></li>
           </ul>
         </section>
 
         <section>
           <h2>What it costs</h2>
-          <p>A website with M-Pesa checkout starts <strong>from KES 30,000</strong> as a one-time setup. That covers up to 5 pages, saved orders, an email for each one and 30 days of support. Payment provider, domain and hosting fees are extra. Compare all packages on our <a href="../website-prices-kenya/">prices page</a>.</p>
+          <div class="cost-box">
+            <div class="cost-price">
+              <strong>From KES 30,000</strong>
+              <span>One-time setup for a website with <span class="nowrap">M-Pesa</span> checkout</span>
+            </div>
+            <ul class="ticks">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Up to 5 pages</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Saved orders, with an email for each one</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>30 days of support</span></li>
+            </ul>
+            <p>Payment provider, domain and hosting fees are extra. Compare all packages on our <a href="../website-prices-kenya/">prices page</a>.</p>
+          </div>
         </section>
 
         <section>
           <h2>Common questions</h2>
-          <div class="faq">
-            <h3>Where does the money go?</h3>
+          <details class="faq" open>
+            <summary><h3>Where does the money go?</h3></summary>
             <p>Straight to your own Paybill, Till or Paystack account. It does not pass through PriorityFixa.</p>
-          </div>
-          <div class="faq">
-            <h3>What do I need before we start?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>What do I need before we start?</h3></summary>
             <p>Your text, photos and prices, plus your Paybill, Till or Paystack account details. If you do not have an account yet, message us and we will talk through the options.</p>
-          </div>
-          <div class="faq">
-            <h3>Can I test it before my customers use it?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>Can I test it before my customers use it?</h3></summary>
             <p>Yes. You get a preview link and we test payments with you before launch. You can also try our samples now. They run in test mode, so no real money is taken.</p>
-          </div>
-          <div class="faq">
-            <h3>Are there transaction fees?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>Are there transaction fees?</h3></summary>
             <p>Safaricom or Paystack may charge fees for payments, depending on your account. Those are set by the provider and are separate from our price, so check their current rates.</p>
-          </div>
+          </details>
         </section>
       </div>
     </div>

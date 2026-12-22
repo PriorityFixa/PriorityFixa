@@ -102,9 +102,10 @@
   <main>
 
     <div class="page-hero">
-      <div class="container">
+      <div class="container page-hero-split">
+        <div>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <span aria-current="page">Event tickets with M-Pesa</span></nav>
-        <h1>Sell event tickets with M-Pesa</h1>
+        <h1>Sell event tickets with <span class="nowrap">M-Pesa</span></h1>
         <p class="lead">Set up a page for your workshop, conference or concert. People choose a ticket, pay by M-Pesa and get a QR code by email that you scan at the door.</p>
         <div class="page-actions">
           <a class="btn btn-primary" href="https://wa.me/254739685458?text=Hi%2C%20I%27d%20like%20to%20sell%20event%20tickets%20with%20M-Pesa." target="_blank" rel="noopener">
@@ -116,6 +117,11 @@
             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
           </a>
         </div>
+        </div>
+        <figure class="hero-shot">
+          <div class="shot-frame"><img src="../images/sample-events.webp" alt="Phone view of our sample events site, with upcoming events and trainings" width="585" height="1035"></div>
+          <figcaption>Our events sample</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -123,54 +129,73 @@
       <div class="container">
         <section>
           <h2>From ticket to door</h2>
-          <ol>
-            <li>You set your ticket types, prices and number of seats.</li>
-            <li>The buyer picks a ticket and pays from the M-Pesa prompt on their phone.</li>
-            <li>The ticket arrives by email with a QR code.</li>
-            <li>You scan the code at the entrance to check them in.</li>
+          <ol class="steps cols-4">
+            <li><span class="tile-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span><div><strong>You set your ticket types,</strong> prices and number of seats.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span><div><strong>The buyer picks a ticket and pays</strong> from the M-Pesa prompt on their phone.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><div><strong>The ticket arrives by email</strong> with a QR code.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></span><div><strong>You scan the code at the entrance</strong> to check them in.</div></li>
           </ol>
         </section>
 
         <section>
           <h2>What you get</h2>
-          <ul>
-            <li><strong>Ticket types,</strong> such as standard, VIP or early bird.</li>
-            <li><strong>Seats left,</strong> shown on the page as tickets sell.</li>
-            <li><strong>A waiting list</strong> for when the event is full.</li>
-            <li><strong>A guest list</strong> of everyone who paid or signed up.</li>
-            <li><strong>Your own account.</strong> Ticket money goes straight to your Paybill, Till or Paystack.</li>
+          <ul class="tiles cols-3">
+            <li><span class="tile-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span><div><strong>Ticket types</strong> Such as standard, VIP or early bird.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-chair" aria-hidden="true"></i></span><div><strong>Seats left</strong> Shown on the page as tickets sell.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span><div><strong>A waiting list</strong> For when the event is full.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span><div><strong>A guest list</strong> Everyone who paid or signed up.</div></li>
+            <li><span class="tile-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span><div><strong>Your own account</strong> Ticket money goes straight to your Paybill, Till or Paystack.</div></li>
           </ul>
         </section>
 
         <section>
           <h2>Your own page or a ticketing platform?</h2>
-          <p>A ticketing platform can be quicker for a single event, and some bring their own audience. Your own page makes more sense if you run events regularly, want buyers to see your brand, or want ticket money paid straight to your account.</p>
-          <p>If you run one small event and a platform would serve you better, we will tell you.</p>
+          <div class="compare">
+            <div>
+              <h3>A ticketing platform</h3>
+              <p>Can be quicker for a single event, and some bring their own audience.</p>
+            </div>
+            <div class="compare-pick">
+              <h3>Your own page</h3>
+              <p>Makes more sense if you run events regularly, want buyers to see your brand, or want ticket money paid straight to your account.</p>
+            </div>
+          </div>
+          <p class="callout"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>If you run one small event and a platform would serve you better, we will tell you.</span></p>
         </section>
 
         <section>
           <h2>What it costs</h2>
-          <p>Event ticketing is part of our Grow package, <strong>from KES 30,000</strong> as a one-time setup with 30 days of support. Payment, domain and hosting fees are extra. See <a href="../website-prices-kenya/">all prices</a>, or read <a href="../mpesa-website-integration/">how M-Pesa checkout works</a>.</p>
+          <div class="cost-box">
+            <div class="cost-price">
+              <strong>From KES 30,000</strong>
+              <span>One-time setup, as part of our Grow package</span>
+            </div>
+            <ul class="ticks">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Event ticketing included</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>30 days of support</span></li>
+            </ul>
+            <p>Payment, domain and hosting fees are extra. See <a href="../website-prices-kenya/">all prices</a>, or read <a href="../mpesa-website-integration/">how <span class="nowrap">M-Pesa</span> checkout works</a>.</p>
+          </div>
         </section>
 
         <section>
           <h2>Common questions</h2>
-          <div class="faq">
-            <h3>Can I take registrations for a free event?</h3>
+          <details class="faq" open>
+            <summary><h3>Can I take registrations for a free event?</h3></summary>
             <p>Yes. People can sign up for a workshop or event without a payment, and you get a list of everyone who registered.</p>
-          </div>
-          <div class="faq">
-            <h3>How do I check people in?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>How do I check people in?</h3></summary>
             <p>Each ticket has a QR code. You scan it at the door.</p>
-          </div>
-          <div class="faq">
-            <h3>When do I get the ticket money?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>When do I get the ticket money?</h3></summary>
             <p>Payments go directly to your own Paybill, Till or Paystack account. The timing follows the rules of that account, and we never hold your money.</p>
-          </div>
-          <div class="faq">
-            <h3>How early should I get in touch?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>How early should I get in touch?</h3></summary>
             <p>As early as you can. A site can be live in as little as 7 days, but you will want time to test it and to sell tickets.</p>
-          </div>
+          </details>
         </section>
       </div>
     </div>
