@@ -99,7 +99,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="compact">
 
     <div class="page-hero">
       <div class="container">
@@ -121,14 +121,122 @@
 
     <div class="page-body">
       <div class="container">
-        <section>
+        <section class="trip">
           <h2>How paying with M-Pesa on your site works</h2>
-          <ol>
-            <li>The customer picks what they want and enters their M-Pesa number.</li>
-            <li>A payment prompt appears on their phone, showing the amount. This is often called an STK push.</li>
-            <li>They enter their M-Pesa PIN on their own phone. Your website never sees the PIN.</li>
-            <li>Your site records the order as paid, and you get an email.</li>
+          <input type="radio" name="example" id="example-1" aria-label="Show events example" checked>
+          <input type="radio" name="example" id="example-2" aria-label="Show church example">
+          <input type="radio" name="example" id="example-3" aria-label="Show stalls example">
+          <input type="radio" name="example" id="example-4" aria-label="Show school fees example">
+          <input type="radio" name="example" id="example-5" aria-label="Show coaching example">
+          <div class="pay-tabs">
+            <label for="example-1">Events</label>
+            <label for="example-2">Church</label>
+            <label for="example-3">Stalls</label>
+            <label for="example-4">School fees</label>
+            <label for="example-5">Coaching</label>
+          </div>
+          <ol class="journey">
+            <li>
+              <div class="pay-phone" aria-hidden="true"><div class="pay-screen">
+                <div class="pay-view">
+                  <img class="pay-top" src="../images/pay-workshop.webp" alt="" width="440" height="220" loading="lazy">
+                  <p class="pay-title">Leadership workshop</p>
+                  <p class="pay-row"><span>Ticket</span><strong>KES 2,500</strong></p>
+                  <p class="pay-btn">Pay with M-Pesa</p>
+                </div>
+                <div class="pay-view">
+                  <div class="pay-top pay-mint"><i class="fa-solid fa-church" aria-hidden="true"></i></div>
+                  <p class="pay-title">Give to a fund</p>
+                  <p class="pay-row"><span>Fund</span><strong>Building fund</strong></p>
+                  <p class="pay-btn">Give with M-Pesa</p>
+                </div>
+                <div class="pay-view">
+                  <img class="pay-top" src="../images/pay-stall.webp" alt="" width="440" height="220" loading="lazy">
+                  <p class="pay-title">Your order</p>
+                  <p class="pay-row"><span>Pizza</span><strong>KES 800</strong></p>
+                  <p class="pay-row"><span>Burger</span><strong>KES 450</strong></p>
+                  <p class="pay-btn">Pay with M-Pesa</p>
+                </div>
+                <div class="pay-view">
+                  <div class="pay-top pay-blue"><i class="fa-solid fa-school" aria-hidden="true"></i></div>
+                  <p class="pay-title">School fees</p>
+                  <p class="pay-row"><span>Amount</span><strong>All or part</strong></p>
+                  <p class="pay-btn">Pay with M-Pesa</p>
+                </div>
+                <div class="pay-view">
+                  <img class="pay-top" src="../images/pay-coaching.webp" alt="" width="440" height="220" loading="lazy">
+                  <p class="pay-title">1-to-1 session</p>
+                  <p class="pay-row"><span>Price</span><strong>KES 4,000</strong></p>
+                  <p class="pay-btn">Pay with M-Pesa</p>
+                </div>
+              </div></div>
+              <div class="step-text"><b aria-hidden="true">1</b><span>The customer picks what they want and enters their <span class="nowrap">M-Pesa</span> number.</span></div>
+            </li>
+            <li>
+              <div class="pay-phone" aria-hidden="true"><div class="pay-screen">
+                <div class="pay-view">
+                  <div class="pay-pin"><strong>M-Pesa</strong><span>Leadership workshop</span><em>KES 2,500</em></div>
+                  <p class="pay-btn">Continue</p>
+                </div>
+                <div class="pay-view">
+                  <div class="pay-pin"><strong>M-Pesa</strong><span>Give to a fund</span><em>The amount you chose</em></div>
+                  <p class="pay-btn">Continue</p>
+                </div>
+                <div class="pay-view">
+                  <div class="pay-pin"><strong>M-Pesa</strong><span>Your order</span><em>KES 1,250</em></div>
+                  <p class="pay-btn">Continue</p>
+                </div>
+                <div class="pay-view">
+                  <div class="pay-pin"><strong>M-Pesa</strong><span>School fees</span><em>The amount you chose</em></div>
+                  <p class="pay-btn">Continue</p>
+                </div>
+                <div class="pay-view">
+                  <div class="pay-pin"><strong>M-Pesa</strong><span>1-to-1 session</span><em>KES 4,000</em></div>
+                  <p class="pay-btn">Continue</p>
+                </div>
+              </div></div>
+              <div class="step-text"><b aria-hidden="true">2</b><span>A payment prompt appears on their phone, showing the amount. This is often called an STK push.</span></div>
+            </li>
+            <li>
+              <div class="pay-phone" aria-hidden="true"><div class="pay-screen">
+                <div class="pay-view">
+                  <div class="pay-pin"><strong>M-Pesa</strong><span>Enter your PIN</span><em>&bull; &bull; &bull; &bull;</em></div>
+                </div>
+              </div></div>
+              <div class="step-text"><b aria-hidden="true">3</b><span>They enter their <span class="nowrap">M-Pesa</span> PIN on their own phone. Your website never sees the PIN.</span></div>
+            </li>
+            <li>
+              <div class="pay-phone" aria-hidden="true"><div class="pay-screen">
+                <div class="pay-view">
+                  <img class="pay-top" src="../images/pay-workshop.webp" alt="" width="440" height="220" loading="lazy">
+                  <p class="pay-title">Leadership workshop</p>
+                  <p class="pay-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Payment received</p>
+                </div>
+                <div class="pay-view">
+                  <div class="pay-top pay-mint"><i class="fa-solid fa-church" aria-hidden="true"></i></div>
+                  <p class="pay-title">Give to a fund</p>
+                  <p class="pay-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Payment received</p>
+                </div>
+                <div class="pay-view">
+                  <img class="pay-top" src="../images/pay-stall.webp" alt="" width="440" height="220" loading="lazy">
+                  <p class="pay-title">Your order</p>
+                  <p class="pay-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Payment received</p>
+                </div>
+                <div class="pay-view">
+                  <div class="pay-top pay-blue"><i class="fa-solid fa-school" aria-hidden="true"></i></div>
+                  <p class="pay-title">School fees</p>
+                  <p class="pay-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Payment received</p>
+                </div>
+                <div class="pay-view">
+                  <img class="pay-top" src="../images/pay-coaching.webp" alt="" width="440" height="220" loading="lazy">
+                  <p class="pay-title">1-to-1 session</p>
+                  <p class="pay-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Payment received</p>
+                </div>
+              </div></div>
+              <div class="step-text"><b aria-hidden="true">4</b><span>Your site records the order as paid, and you get an email.</span></div>
+            </li>
           </ol>
+          <p class="pay-note">Example screens. Prices shown are examples.</p>
           <p>Nobody has to copy a Paybill number, type an amount or send you a screenshot of the confirmation message.</p>
         </section>
 
@@ -163,22 +271,22 @@
 
         <section>
           <h2>Common questions</h2>
-          <div class="faq">
-            <h3>Where does the money go?</h3>
+          <details class="faq">
+            <summary><h3>Where does the money go?</h3></summary>
             <p>Straight to your own Paybill, Till or Paystack account. It does not pass through PriorityFixa.</p>
-          </div>
-          <div class="faq">
-            <h3>What do I need before we start?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>What do I need before we start?</h3></summary>
             <p>Your text, photos and prices, plus your Paybill, Till or Paystack account details. If you do not have an account yet, message us and we will talk through the options.</p>
-          </div>
-          <div class="faq">
-            <h3>Can I test it before my customers use it?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>Can I test it before my customers use it?</h3></summary>
             <p>Yes. You get a preview link and we test payments with you before launch. You can also try our samples now. They run in test mode, so no real money is taken.</p>
-          </div>
-          <div class="faq">
-            <h3>Are there transaction fees?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>Are there transaction fees?</h3></summary>
             <p>Safaricom or Paystack may charge fees for payments, depending on your account. Those are set by the provider and are separate from our price, so check their current rates.</p>
-          </div>
+          </details>
         </section>
       </div>
     </div>

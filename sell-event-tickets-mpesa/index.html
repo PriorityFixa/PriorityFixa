@@ -99,7 +99,7 @@
     </div>
   </header>
 
-  <main>
+  <main class="compact">
 
     <div class="page-hero">
       <div class="container">
@@ -121,14 +121,52 @@
 
     <div class="page-body">
       <div class="container">
-        <section>
+        <section class="trip">
           <h2>From ticket to door</h2>
-          <ol>
-            <li>You set your ticket types, prices and number of seats.</li>
-            <li>The buyer picks a ticket and pays from the M-Pesa prompt on their phone.</li>
-            <li>The ticket arrives by email with a QR code.</li>
-            <li>You scan the code at the entrance to check them in.</li>
+          <ol class="journey">
+            <li>
+              <div class="pay-phone" aria-hidden="true"><div class="pay-screen">
+                <div class="pay-view">
+                  <img class="pay-top" src="../images/pay-workshop.webp" alt="" width="440" height="220" loading="lazy">
+                  <p class="pay-row"><span>Early bird</span></p>
+                  <p class="pay-row"><span>Standard</span><strong><i class="fa-solid fa-circle-check" aria-hidden="true"></i></strong></p>
+                  <p class="pay-row"><span>VIP</span></p>
+                  <p class="pay-btn">Choose ticket</p>
+                </div>
+              </div></div>
+              <div class="step-text"><b aria-hidden="true">1</b><span>The buyer picks from the ticket types you set.</span></div>
+            </li>
+            <li>
+              <div class="pay-phone" aria-hidden="true"><div class="pay-screen">
+                <div class="pay-view">
+                  <div class="pay-pin"><strong>M-Pesa</strong><span>Leadership workshop</span><em>KES 2,500</em></div>
+                  <p class="pay-btn">Pay with M-Pesa</p>
+                </div>
+              </div></div>
+              <div class="step-text"><b aria-hidden="true">2</b><span>They pay from the <span class="nowrap">M-Pesa</span> prompt on their phone.</span></div>
+            </li>
+            <li>
+              <div class="pay-phone" aria-hidden="true"><div class="pay-screen">
+                <div class="pay-view">
+                  <div class="pay-top pay-blue"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+                  <p class="pay-title">Your ticket</p>
+                  <p class="pay-qr"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></p>
+                </div>
+              </div></div>
+              <div class="step-text"><b aria-hidden="true">3</b><span>The ticket arrives by email with a QR code.</span></div>
+            </li>
+            <li>
+              <div class="pay-phone" aria-hidden="true"><div class="pay-screen">
+                <div class="pay-view">
+                  <div class="pay-top pay-yellow"><i class="fa-solid fa-door-open" aria-hidden="true"></i></div>
+                  <p class="pay-qr"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></p>
+                  <p class="pay-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Checked in</p>
+                </div>
+              </div></div>
+              <div class="step-text"><b aria-hidden="true">4</b><span>You scan the code at the entrance to check them in.</span></div>
+            </li>
           </ol>
+          <p class="pay-note">Example screens. Prices shown are examples.</p>
         </section>
 
         <section>
@@ -155,22 +193,22 @@
 
         <section>
           <h2>Common questions</h2>
-          <div class="faq">
-            <h3>Can I take registrations for a free event?</h3>
+          <details class="faq">
+            <summary><h3>Can I take registrations for a free event?</h3></summary>
             <p>Yes. People can sign up for a workshop or event without a payment, and you get a list of everyone who registered.</p>
-          </div>
-          <div class="faq">
-            <h3>How do I check people in?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>How do I check people in?</h3></summary>
             <p>Each ticket has a QR code. You scan it at the door.</p>
-          </div>
-          <div class="faq">
-            <h3>When do I get the ticket money?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>When do I get the ticket money?</h3></summary>
             <p>Payments go directly to your own Paybill, Till or Paystack account. The timing follows the rules of that account, and we never hold your money.</p>
-          </div>
-          <div class="faq">
-            <h3>How early should I get in touch?</h3>
+          </details>
+          <details class="faq">
+            <summary><h3>How early should I get in touch?</h3></summary>
             <p>As early as you can. A site can be live in as little as 7 days, but you will want time to test it and to sell tickets.</p>
-          </div>
+          </details>
         </section>
       </div>
     </div>
