@@ -134,7 +134,7 @@
                     <button class="btn btn-small" id="o-csv">Download CSV</button>
                 </div>
             </div>
-            <div class="wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Items</th><th class="num">Total</th><th>Status</th><th>Receipt</th><th>Order</th></tr></thead><tbody id="orders-body"></tbody></table></div>
+            <div class="wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Items</th><th>Pickup or delivery</th><th class="num">Total</th><th>Status</th><th>Receipt</th><th>Order</th></tr></thead><tbody id="orders-body"></tbody></table></div>
             <p class="hint" style="margin-top:8px" id="o-count"></p>
         </section>
 
@@ -352,14 +352,14 @@
         var st = $('o-status').value, q = $('o-search').value.trim().toLowerCase();
         return data.orders.filter(function (o) {
             if (st && o.status !== st) return false;
-            return !q || (o.name + ' ' + o.phone + ' ' + o.email + ' ' + o.items + ' ' + o.receipt).toLowerCase().indexOf(q) !== -1;
+            return !q || (o.name + ' ' + o.phone + ' ' + o.email + ' ' + o.items + ' ' + (o.receive || '') + ' ' + o.receipt).toLowerCase().indexOf(q) !== -1;
         });
     }
     function renderOrders() {
         var list = filteredOrders(), b = $('orders-body'); clear(b);
-        if (!list.length) emptyRow(b, 8, 'No orders match.');
+        if (!list.length) emptyRow(b, 9, 'No orders match.');
         list.forEach(function (o) {
-            addRow(b, [o.date, o.name, o.phone, o.items, { t: kes(o.total), cls: 'num' },
+            addRow(b, [o.date, o.name, o.phone, o.items, o.receive || '', { t: kes(o.total), cls: 'num' },
                 { t: o.extra ? 'paid twice' : (o.status === 'pending' ? 'waiting' : o.status), tag: o.extra ? 'failed' : o.status }, o.receipt,
                 { t: o.id, link: function () { showActivityFor(o.id); } }]);
         });
@@ -639,8 +639,8 @@
     $('o-search').addEventListener('input', renderOrders);
 
     $('o-csv').addEventListener('click', function () {
-        var rows = [['Date', 'Customer', 'Phone', 'Email', 'Items', 'Total (KES)', 'Status', 'Receipt', 'Order']];
-        filteredOrders().forEach(function (o) { rows.push([o.date, o.name, o.phone, o.email, o.items, o.total, o.status, o.receipt, o.id]); });
+        var rows = [['Date', 'Customer', 'Phone', 'Email', 'Items', 'Pickup or delivery', 'Total (KES)', 'Status', 'Receipt', 'Order']];
+        filteredOrders().forEach(function (o) { rows.push([o.date, o.name, o.phone, o.email, o.items, o.receive || '', o.total, o.status, o.receipt, o.id]); });
         download('orders.csv', rows);
     });
     $('a-csv').addEventListener('click', function () {

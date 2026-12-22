@@ -903,3 +903,91 @@ body { letter-spacing: -0.005em; }
     .product-card, .event-card { transition: none; }
     .product-card:hover, .event-card:hover { transform: none; }
 }
+
+/* =========================================================
+   Stall shop: product cards and the Pickup / Delivery choice
+   ========================================================= */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.shop-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 8px; }
+.shop-head h2 { margin: 0; }
+
+/* Pickup / Delivery */
+.receive {
+    position: relative;
+    display: inline-flex;
+    margin: 0;
+    padding: 3px;
+    border: 0;
+    border-radius: 999px;
+    background: #e2e5ea;
+}
+.receive label { cursor: pointer; }
+.receive input { position: absolute; opacity: 0; pointer-events: none; }
+.receive span {
+    display: block;
+    padding: 9px 18px;
+    border-radius: 999px;
+    color: #4a515b;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+}
+.receive input:checked + span { background: var(--accent); color: #fff; }
+.receive input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.receive-group p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+/* Cards */
+#product-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+#product-grid .product-image { aspect-ratio: 1; }
+#product-grid .product-body { gap: 4px; }
+#product-grid .product-price { margin-top: auto; padding-top: 6px; }
+.product-action { margin-top: 8px; }
+.product-action .btn { width: 100%; gap: 6px; }
+
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-weight: 700;
+}
+.stepper button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    #product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #product-grid .product-body { padding: 12px; }
+    #product-grid .product-body h3 { font-size: 16px; }
+    #product-grid .product-price { font-size: 18px; }
+    #product-grid .product-description { display: none; }
+
+    /* The header keeps a WhatsApp button on screen, so the bubble would only cover the cards. */
+    .whatsapp-float { display: none; }
+
+    /* Shorter header on phones, so it does not cover the section headings. */
+    html { scroll-padding-top: 104px; }
+    .main-nav a[href="#shop"], .main-nav a[href="#how-it-works"], .main-nav a[href="#visit"] { display: none; }
+}

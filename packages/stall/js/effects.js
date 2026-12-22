@@ -245,6 +245,11 @@
           let landed = false;
           const land = () => {
             if (landed) return; landed = true;
+            // An item taken out again mid-flight puts the old number back, which looks like our own write: ask the cart.
+            if (pageText !== null && typeof getCart === 'function') {
+              pageText = String(getCart().reduce((n, i) => n + Number(i.quantity), 0));
+              prev = parseInt(pageText, 10) || 0;
+            }
             if (pageText !== null && count.textContent !== pageText) { ours = pageText; count.textContent = pageText; }
             pageText = null; ours = null;
             landOnCart(step);
