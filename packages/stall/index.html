@@ -63,8 +63,15 @@
         </section>
 
         <section class="onepage-section onepage-section-alt" id="shop">
-            <h2>What is on the stall</h2>
-            <p>Add what you want, then pay with M-Pesa in the order section below.</p>
+            <div class="shop-head">
+                <h2>What is on the stall</h2>
+                <fieldset class="receive" data-receive>
+                    <legend class="visually-hidden">How do you want to get your order?</legend>
+                    <label><input type="radio" name="receive-shop" value="pickup" checked><span>Pickup</span></label>
+                    <label><input type="radio" name="receive-shop" value="delivery"><span>Delivery</span></label>
+                </fieldset>
+            </div>
+            <p data-receive-note>Collect your order at the stall.</p>
             <div id="product-grid" class="product-grid"></div>
         </section>
 
@@ -94,12 +101,22 @@
                         <input type="email" id="customer-email" name="customerEmail" autocomplete="email" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="customer-location">Pick-up or delivery details</label>
-                        <textarea id="customer-location" name="customerLocation" rows="3" placeholder="For example: collect at the stall at 5pm, or the delivery address"></textarea>
+                    <div class="receive-group">
+                        <fieldset class="receive" data-receive>
+                            <legend class="visually-hidden">How do you want to get your order?</legend>
+                            <label><input type="radio" name="receive-order" value="pickup" checked><span>Pickup</span></label>
+                            <label><input type="radio" name="receive-order" value="delivery"><span>Delivery</span></label>
+                        </fieldset>
+                        <p data-receive-note>Collect your order at the stall.</p>
                     </div>
 
-                    <p class="privacy-note">We use your name and phone number only to process this payment and confirm it. See our <a href="privacy.html">privacy notice</a>.</p>
+                    <!-- js/stall.js changes this label to "Delivery address" when Delivery is chosen -->
+                    <div class="form-group">
+                        <label for="customer-location" id="customer-location-label">Pickup time (optional)</label>
+                        <textarea id="customer-location" name="customerLocation" rows="2" maxlength="300" placeholder="For example: today at 5pm"></textarea>
+                    </div>
+
+                    <p class="privacy-note">We use your details only to take this payment, confirm it and get your order to you. See our <a href="privacy.html">privacy notice</a>.</p>
 
                     <button type="submit" class="btn add-to-cart">Continue to payment</button>
 

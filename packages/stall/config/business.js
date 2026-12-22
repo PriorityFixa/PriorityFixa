@@ -18,6 +18,12 @@ const BUSINESS_CONFIG = {
         currencySymbol: "KES"
     },
 
+    // The line under the Pickup / Delivery choice. EDIT to match how the stall works.
+    receiveNotes: {
+        pickup: "Collect your order at the stall.",
+        delivery: "Delivery is charged separately. We confirm the cost with you before sending."
+    },
+
     social: {
         instagram: "https://instagram.com/",
         facebook: "https://facebook.com/"

@@ -166,7 +166,11 @@ function getCustomerDetails() {
             document
                 .getElementById("customer-location")
                 .value
-                .trim()
+                .trim(),
+
+        /* "pickup" or "delivery", from js/stall.js */
+        receive:
+            getReceiveChoice()
 
     };
 
