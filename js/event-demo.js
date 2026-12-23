@@ -4,7 +4,13 @@
   const PHONE = '0712 345 678';
   const AMOUNT = '2,500';                // the price, prompt and receipt amounts are in the HTML above
   const SPEED = 1;                       // 0.8 is slower, 1.2 is faster
-  const CAPTIONS = ['Tracking entries by hand', 'Let guests register and pay', 'Your list updates itself'];
+  const HEADLINES = [                    // two lines each; add true to make the second line green
+    ['Still tracking event', 'payments like this?'],
+    ['Let guests register', 'and pay by M-Pesa', true],
+    ['They enter their PIN.', 'That’s it.', true],
+    ['Payment confirmed.', 'No screenshots.', true],
+    ['Your guest list', 'updates itself', true],
+  ];
 
   const root = document.querySelector('.pfr');
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
@@ -147,9 +153,11 @@
     rows[0].firstElementChild.style.opacity = 1 - seg(t, LIST + 2000, LIST + 2900);
     $('.pfr-n').textContent = add > .5 ? '5' : '4';
 
-    const cap = $('.pfr-cap'), c = t < T1 + 350 ? 0 : t < LIST ? 1 : 2;
-    cap.textContent = CAPTIONS[c];
-    cap.style.opacity = Math.min(1, ...[[0, T1 + 350], [T1 + 350, LIST], [LIST, END]].map(([a, b], i) => i === c ? Math.min(seg(t, a, a + 300), 1 - seg(t, b - 300, b)) : 1));
+    const cap = $('.pfr-cap'), marks = [0, T1 + 350, STK, PAID + 150, LIST + 150, END];
+    const c = Math.max(0, marks.findIndex((m) => t < m) - 1), [one, two] = cap.children;
+    one.textContent = HEADLINES[c][0]; two.textContent = HEADLINES[c][1];
+    two.classList.toggle('g', !!HEADLINES[c][2]);
+    cap.style.opacity = Math.min(seg(t, marks[c], marks[c] + 250), 1 - seg(t, marks[c + 1] - 200, marks[c + 1]));
   };
 
   /* Visitors who turned motion off see the finished payment */
