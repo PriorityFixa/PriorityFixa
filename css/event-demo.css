@@ -1,7 +1,16 @@
-.pfr{--ink:#1f3fb5;--green:#15803d;width:100%;max-width:440px;margin:0 auto;padding:14px 0;overflow:hidden;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#14171f;line-height:1.3;text-align:left}
+.pfr{--ink:#1f3fb5;--green:#15803d;width:100%;max-width:440px;margin:0 auto;height:530px;overflow:hidden;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#14171f;line-height:1.3;text-align:left}
 .pfr *{box-sizing:border-box;margin:0}
-.pfr-stage{position:relative;width:300px;height:497px;margin:0 auto}
-.pfr-cap{margin-top:16px;text-align:center;font-size:16px;font-weight:500;color:#cbd5e1;min-height:21px}
+.pfr-stage{position:absolute;left:0;top:72px;width:300px;height:497px;transform:scale(.72);transform-origin:50% 0}
+.pfr-frame{position:relative;width:300px;height:430px;margin:0 auto;transform:scale(1.2);transform-origin:50% 0}
+.pfr-cap{height:64px;margin:0 -10px;display:grid;place-content:center;text-align:center;font-size:25px;line-height:1.18;font-weight:700;color:#fff}
+.pfr-cap span{white-space:pre}
+.pfr-cap b,.pfr-end b{color:#4ade80}
+.pfr-end{position:absolute;inset:66px -10px auto;text-align:center;color:#fff;visibility:hidden}
+.pfr-end-h{font-size:33px;line-height:1.15;font-weight:700}
+.pfr-end-p{margin-top:20px;font-size:18px;line-height:1.4;color:#dbe4f3}
+.pfr-end-c{display:inline-block;margin-top:30px;padding:13px 26px;border-radius:32px;background:#4ade80;color:#052e16;font-size:24px;font-weight:700}
+.pfr-end-u{margin-top:18px;font-size:19px;font-weight:600}
+.pfr-end-s{margin-top:34px;font-size:12px;color:#94a3b8}
 
 /* printed list */
 .pfr-sheet{position:absolute;left:4px;top:32px;width:292px;height:430px;background:#fff;box-shadow:0 24px 50px -14px rgba(0,0,0,.8);will-change:transform}
@@ -63,7 +72,8 @@
 .pfr-nw{white-space:nowrap}
 
 /* text on the left, animation on the right; stacked on phones */
-.event-hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center}
+.event-hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:center}
 .event-hero>*{min-width:0}
 .event-hero-note{margin:0;text-align:center;font-size:14px;color:#94a3b8}
 @media(max-width:900px){.event-hero{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:370px){.pfr{height:450px}.pfr-frame{transform:none}}

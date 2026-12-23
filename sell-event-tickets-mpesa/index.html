@@ -69,7 +69,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../css/event-demo.css">
+  <link rel="stylesheet" href="../css/event-demo.css?v=2">
 </head>
 
 <body>
@@ -122,6 +122,8 @@
 </div>
 <div>
 <div class="pfr" role="img" aria-label="A paper list of event entries is marked by hand. Then a guest registers on a phone, enters the amount, approves an M-Pesa prompt, and appears on the list as paid.">
+  <div class="pfr-frame" aria-hidden="true">
+  <p class="pfr-cap"></p>
   <div class="pfr-stage" aria-hidden="true">
     <div class="pfr-phone">
       <div class="pfr-notch"></div>
@@ -221,7 +223,14 @@
       </svg>
     </div>
   </div>
-  <p class="pfr-cap" aria-hidden="true"></p>
+  <div class="pfr-end">
+    <p class="pfr-end-h">Event registration<br>with <b>M-Pesa</b></p>
+    <p class="pfr-end-p">Paid straight to your own till.<br>No commission on tickets.</p>
+    <p class="pfr-end-c">DM “EVENT”</p>
+    <p class="pfr-end-u">@priorityfixa</p>
+    <p class="pfr-end-s">Demo with example names and payments</p>
+  </div>
+  </div>
 </div>
 <p class="event-hero-note">Example names and payments.</p>
 </div>
@@ -388,6 +397,6 @@
 
   <script src="../js/script.js" defer></script>
   <script src="../js/effects.js" defer></script>
-  <script src="../js/event-demo.js" defer></script>
+  <script src="../js/event-demo.js?v=2" defer></script>
 </body>
 </html>
