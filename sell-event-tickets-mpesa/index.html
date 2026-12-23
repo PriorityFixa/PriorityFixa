@@ -69,7 +69,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../css/event-demo.css?v=2">
+  <link rel="stylesheet" href="../css/event-demo.css?v=3">
 </head>
 
 <body>
@@ -121,7 +121,12 @@
         </div>
 </div>
 <div>
-<div class="pfr" role="img" aria-label="A paper list of event entries is marked by hand. Then a guest registers on a phone, enters the amount, approves an M-Pesa prompt, and appears on the list as paid.">
+<div class="pfr-tabs" role="group" aria-label="Choose a payment method to see">
+  <button type="button" data-pay="mpesa" aria-pressed="true">M-Pesa</button>
+  <button type="button" data-pay="airtel" aria-pressed="false">Airtel Money</button>
+  <button type="button" data-pay="paystack" aria-pressed="false">Paystack</button>
+</div>
+<div class="pfr" data-pay="mpesa" role="img" aria-label="A paper list of event entries is marked by hand. Then a guest registers on a phone, enters the amount, approves an M-Pesa prompt, and appears on the list as paid.">
   <div class="pfr-frame" aria-hidden="true">
   <p class="pfr-cap"></p>
   <div class="pfr-stage" aria-hidden="true">
@@ -141,11 +146,31 @@
 
         <div class="pfr-dim" data-v="dim"></div>
         <div class="pfr-stk" data-v="stk">
-          <p class="t">M-PESA</p>
+          <p class="t" data-out="brand">M-PESA</p>
           <p class="m">Pay <b>KES 2,500</b> to <b class="pfr-nw">YOUR BUSINESS</b>?</p>
-          <p class="q">Enter M-PESA PIN</p>
+          <p class="q" data-out="pin">Enter M-PESA PIN</p>
           <div class="pfr-pin"><i></i><i></i><i></i><i></i></div>
           <div class="pfr-act"><span>Cancel</span><span class="ok">OK<span class="pfr-tap pfr-tap2"></span></span></div>
+        </div>
+
+        <div class="pfr-ps" data-v="ps">
+          <p class="who">YOUR BUSINESS</p>
+          <p class="sum">Pay KES 2,500</p>
+          <div class="pfr-ways">
+            <p>Card<span class="pfr-tap pfr-tap3"></span></p>
+            <p>M-PESA</p>
+            <p>Airtel Money</p>
+            <p>Pesalink</p>
+          </div>
+          <div class="pfr-card">
+            <div class="pfr-box"><small>Card number</small><span data-c="num"></span></div>
+            <div class="pfr-two">
+              <div class="pfr-box"><small>Expiry</small><span data-c="exp"></span></div>
+              <div class="pfr-box"><small>CVV</small><span data-c="cvv"></span></div>
+            </div>
+            <div class="pfr-go">Pay KES 2,500<span class="pfr-tap pfr-tap4"></span></div>
+          </div>
+          <p class="by">Secured by <b>Paystack</b></p>
         </div>
 
         <div class="pfr-v pfr-paid" data-v="paid">
@@ -155,9 +180,9 @@
           <div class="pfr-d">
             <!-- LOGO: put your official file here, replacing the word M-PESA:
                  <img src="images/mpesa-logo.png" alt="M-Pesa"> -->
-            <p><span>Paid with</span><strong class="pfr-logo">M-PESA</strong></p>
+            <p><span>Paid with</span><strong class="pfr-logo" data-out="brand">M-PESA</strong></p>
             <p><span>Name</span><strong data-out="name"></strong></p>
-            <p><span>Phone</span><strong data-out="tel"></strong></p>
+            <p><span data-out="row">Phone</span><strong data-out="tel"></strong></p>
             <p><span>Receipt</span><strong>TLN7X4K2QP</strong></p>
           </div>
         </div>
@@ -224,11 +249,11 @@
     </div>
   </div>
   <div class="pfr-end">
-    <p class="pfr-end-h">Event registration<br>with <b>M-Pesa</b></p>
-    <p class="pfr-end-p">Paid straight to your own till.<br>No commission on tickets.</p>
+    <p class="pfr-end-h">Event registration<br>with <b data-end="method">M-Pesa</b></p>
+    <p class="pfr-end-p"><span data-end="one">Paid straight to your own till.</span><br><span data-end="two">No commission on tickets.</span></p>
     <p class="pfr-end-c">DM “EVENT”</p>
     <p class="pfr-end-u">@priorityfixa</p>
-    <p class="pfr-end-s">Demo with example names and payments</p>
+    <p class="pfr-end-s" data-end="note">Demo with example names and payments</p>
   </div>
   </div>
 </div>
@@ -397,6 +422,6 @@
 
   <script src="../js/script.js" defer></script>
   <script src="../js/effects.js" defer></script>
-  <script src="../js/event-demo.js?v=2" defer></script>
+  <script src="../js/event-demo.js?v=3" defer></script>
 </body>
 </html>
