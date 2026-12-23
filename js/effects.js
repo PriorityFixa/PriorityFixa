@@ -93,14 +93,19 @@
       const el = e.target;
       const end = Number(el.dataset.fxTo);
       if (reduceMotion || !end) return;
-      const start = performance.now();
       const dur = 1300;
+      let start = null; // first frame's own time: performance.now() can be later than it, which made prices negative
+      let done = false;
       const tick = (now) => {
+        if (done) return;
+        if (start === null) start = now;
         const k = Math.min(1, (now - start) / dur);
         el.textContent = fmt.format(Math.round(end * (1 - Math.pow(1 - k, 4))));
         if (k < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
+      // Always end on the real price, even if the browser stops drawing frames part-way
+      setTimeout(() => { done = true; el.textContent = fmt.format(end); }, dur + 200);
     });
   }, { threshold: 0.6 });
   $$('.fx-count').forEach((el) => countIO.observe(el));
