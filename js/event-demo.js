@@ -4,12 +4,12 @@
   const PHONE = '0712 345 678';
   const AMOUNT = '2,500';                // the price, prompt and receipt amounts are in the HTML above
   const SPEED = 1;                       // 0.8 is slower, 1.2 is faster
-  const HEADLINES = [                    // two lines each; add true to make the second line green
+  const HEADLINES = [                    // two lines each; words between * are green
     ['Still tracking event', 'payments like this?'],
-    ['Let guests register', 'and pay by M-Pesa', true],
-    ['They enter their PIN.', 'That’s it.', true],
-    ['Payment confirmed.', 'No screenshots.', true],
-    ['Your guest list', 'updates itself', true],
+    ['Let guests register and', 'pay by *M-Pesa*'],
+    ['They enter their PIN.', '*That’s it.*'],
+    ['Payment confirmed.', '*No screenshots.*'],
+    ['Your guest list', '*updates itself*'],
   ];
 
   const root = document.querySelector('.pfr');
@@ -153,27 +153,44 @@
     rows[0].firstElementChild.style.opacity = 1 - seg(t, LIST + 2000, LIST + 2900);
     $('.pfr-n').textContent = add > .5 ? '5' : '4';
 
-    const cap = $('.pfr-cap'), marks = [0, T1 + 350, STK, PAID + 150, LIST + 150, END];
-    const c = Math.max(0, marks.findIndex((m) => t < m) - 1), [one, two] = cap.children;
-    one.textContent = HEADLINES[c][0]; two.textContent = HEADLINES[c][1];
-    two.classList.toggle('g', !!HEADLINES[c][2]);
-    cap.style.opacity = Math.min(seg(t, marks[c], marks[c] + 250), 1 - seg(t, marks[c + 1] - 200, marks[c + 1]));
+  };
+
+  /* The same cut as the social video: the paper part plays faster, then the closing screen */
+  const FROM = 700, FORM = T1 + 300, STOP = LIST + 3100, FAST = 1.4, QUICK = 1.25;
+  const FORM_V = (FORM - FROM) / FAST, STOP_V = FORM_V + (STOP - FORM) / QUICK, TOTAL = STOP_V + 3300;
+  const toVideo = (a) => a < FORM ? (a - FROM) / FAST : FORM_V + (a - FORM) / QUICK;
+  const marks = [0, T1 + 350, STK, PAID + 150, LIST + 150].map((a, i) => i ? toVideo(a) : 0);
+  const cap = $('.pfr-cap'), stage = $('.pfr-stage'), end = $('.pfr-end');
+  const heads = HEADLINES.map((lines) => lines.map((line) => {
+    const row = document.createElement('span');
+    line.split('*').forEach((x, i) => { const e = document.createElement(i % 2 ? 'b' : 'span'); e.textContent = x; row.append(e); });
+    return row;
+  }));
+  let shown = -1;
+  const play = (v) => {
+    render(v < FORM_V ? FROM + v * FAST : Math.min(STOP, FORM + (v - FORM_V) * QUICK));
+    const c = marks.filter((m) => v >= m).length - 1, leave = seg(v, STOP_V, STOP_V + 350), enter = seg(v, STOP_V + 200, STOP_V + 550);
+    if (c !== shown) { cap.replaceChildren(...heads[c]); shown = c; }
+    cap.style.opacity = (c ? seg(v, marks[c], marks[c] + 220) : 1) * (1 - leave);
+    show(stage, 1 - leave);
+    show(end, enter);
+    end.style.transform = `translateY(${(1 - enter) ** 2 * 18}px)`;
   };
 
   /* Visitors who turned motion off see the finished payment */
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(PAID + 2000); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { play(toVideo(PAID + 2000)); return; }
 
   let t = 0, last = 0, seen = false, held = false;
   const frame = (now) => {
     if (!seen || held) return;
-    t = (t + Math.min(60, now - last) * SPEED) % END; last = now;
-    render(t); requestAnimationFrame(frame);
+    t = (t + Math.max(0, Math.min(60, now - last)) * SPEED) % TOTAL; last = now;
+    play(t); requestAnimationFrame(frame);
   };
-  render(0);
+  play(0);
   new IntersectionObserver(([e]) => {
     const was = seen; seen = e.isIntersecting;
     if (seen && !was) { last = performance.now(); requestAnimationFrame(frame); }
   }, { threshold: .2 }).observe(root);
-  root.pfrSeek = (ms) => { held = true; render(ms); };
-  root.pfrTimes = { INK, T1, P0, A0, TAP, STK, PIN, OK, PAID, LIST, END };
+  root.pfrSeek = (ms) => { held = true; play(ms); };
+  root.pfrTimes = { INK, T1, P0, A0, TAP, STK, PIN, OK, PAID, LIST, END, TOTAL };
 })();
