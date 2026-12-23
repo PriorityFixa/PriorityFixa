@@ -223,10 +223,10 @@
   let t = 0, last = 0, seen = false, held = false;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   choose(root.dataset.pay || 'mpesa');
-  tabs.forEach((b) => b.addEventListener('click', () => {      // skip the paper list and go straight to the phone
+  tabs.forEach((b) => b.addEventListener('click', () => {      // start the chosen animation from the paper list
     tabs.forEach((x) => x.setAttribute('aria-pressed', x === b));
     choose(b.dataset.pay);
-    t = FORM_V; play(still ? toVideo(PAID + 2000) : t);
+    t = 0; play(still ? toVideo(PAID + 2000) : t);
   }));
   root.pfrSeek = (ms) => { held = true; play(ms); };
 

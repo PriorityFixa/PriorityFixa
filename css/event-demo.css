@@ -55,7 +55,13 @@
 .pfr-act>.ok.on{background:#dcfce7}
 .pfr-act>.ok{border-left:1px solid #dde1e7;color:var(--pay);border-radius:0 0 16px 0}
 /* colours for each payment method */
-.pfr[data-pay="airtel"]{--pay:#d10a11;--hl:#ff8080}
+.pfr[data-pay="airtel"]{--ink:#d3141b;--pay:#d10a11;--hl:#ff8080}
+.pfr[data-pay="airtel"] #pfrB stop:nth-child(1){stop-color:#4a0508}
+.pfr[data-pay="airtel"] #pfrB stop:nth-child(2){stop-color:#f0585d}
+.pfr[data-pay="airtel"] #pfrB stop:nth-child(3){stop-color:#cf1820}
+.pfr[data-pay="airtel"] #pfrB stop:nth-child(4){stop-color:#3a0406}
+.pfr[data-pay="airtel"] .pfr-pen rect[fill="#10204f"]{fill:#4f0a0e}
+.pfr[data-pay="airtel"] .pfr-pen path[stroke="#3a4f8f"]{stroke:#9c3a40}
 .pfr[data-pay="paystack"]{--pay:#0a3a5c;--hl:#5cc8f5}
 .pfr[data-pay="airtel"] .pfr-act>.ok.on{background:#fde2e3}
 
