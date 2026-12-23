@@ -95,7 +95,9 @@
 @keyframes fx-pop { from { scale: 0; } to { scale: 1; } }
 
 /* ---------- Count-up numbers keep a steady width ---------- */
-.fx-count { font-variant-numeric: tabular-nums; }
+.fx-count { font-variant-numeric: tabular-nums; display: inline-block; }
+.fx-count[data-fx-now] { position: relative; -webkit-text-fill-color: transparent; }
+.fx-count[data-fx-now]::after { content: attr(data-fx-now); position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentcolor; }
 
 /* ---------- Floating WhatsApp and back-to-top ---------- */
 .fx-fab, .fx-top {
