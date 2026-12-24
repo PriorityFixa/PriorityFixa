@@ -4760,7 +4760,7 @@ select:focus-visible {
   color: var(--pf-muted);
 }
 
-/* About: owner photo */
+/* About: picture */
 .about-grid {
   align-items: center;
 }
@@ -4771,16 +4771,6 @@ select:focus-visible {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 24px;
-}
-
-.about-photo-empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--pf-card);
-  border: 1px dashed var(--pf-line);
-  font-size: 3rem;
-  color: var(--pf-line);
 }
 
 /* Contact email link */
