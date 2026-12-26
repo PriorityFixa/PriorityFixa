@@ -4621,6 +4621,22 @@ select:focus-visible {
   .services-grid-4 { grid-template-columns: 1fr; }
 }
 
+/* Services: photo across the top of each card */
+.service-photo {
+  display: block;
+  width: calc(100% + 60px);
+  max-width: none;
+  height: auto;
+  margin: -30px -30px 24px;
+}
+
+.photo-note {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--pf-muted);
+}
+
 /* Samples section */
 .samples-grid {
   display: grid;
