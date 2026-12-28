@@ -186,6 +186,39 @@
     });
   }
 
+  /* ---------- Online shop video ----------
+     Loads and plays only while it is on screen. Visitors can pause it, and it
+     waits for a tap if their device asks for less motion or less data. */
+  const shopVideo = $('.shop-video video');
+  if (shopVideo && 'IntersectionObserver' in window) {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    let wanted = !reduceMotion && !saveData;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'shop-video-toggle';
+    const icon = document.createElement('i');
+    icon.setAttribute('aria-hidden', 'true');
+    toggle.append(icon);
+    const label = () => {
+      icon.className = `fa-solid ${shopVideo.paused ? 'fa-play' : 'fa-pause'}`;
+      toggle.setAttribute('aria-label', shopVideo.paused ? 'Play video' : 'Pause video');
+    };
+    const play = () => shopVideo.play().catch(label); // some phones block it in low-power mode
+    shopVideo.removeAttribute('controls');
+    shopVideo.muted = true;
+    shopVideo.after(toggle);
+    ['play', 'pause'].forEach((type) => shopVideo.addEventListener(type, label));
+    toggle.addEventListener('click', () => {
+      wanted = shopVideo.paused;
+      if (wanted) play(); else shopVideo.pause();
+    });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) shopVideo.pause();
+      else if (wanted) play();
+    }, { threshold: 0.35 }).observe(shopVideo);
+    label();
+  }
+
   /* ---------- Phone floats gently ---------- */
   const phone = $('.phone');
   if (phone && !reduceMotion && phone.animate) {

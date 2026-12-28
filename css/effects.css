@@ -166,6 +166,23 @@ fx-word { display: inline-block; }
 .fx-spot.pricing-featured::after { background: radial-gradient(260px circle at var(--fx-x, 50%) var(--fx-y, 0), rgba(255, 155, 74, 0.95), transparent 75%); }
 .fx-spot:hover::before, .fx-spot:hover::after { opacity: 1; }
 
+/* ---------- Online shop video on the homepage ---------- */
+.shop-video-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.shop-video { position: relative; }
+.shop-video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 20px; background: #fbe3b8;
+}
+.shop-video-copy h2 { font-weight: 600; letter-spacing: -0.01em; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.12; margin: 0 0 18px; text-wrap: balance; }
+.shop-video-copy > p:not(.eyebrow) { color: var(--muted); max-width: 46ch; margin: 0 0 28px; line-height: 1.7; }
+.shop-video-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.shop-video-toggle {
+  position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: rgba(2, 11, 32, 0.78); color: #fff; font-size: 0.95rem; cursor: pointer;
+}
+.shop-video-toggle:focus-visible { outline: 3px solid #ff9b4a; outline-offset: 3px; }
+@media (max-width: 860px) { .shop-video-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Respect "reduce motion" ---------- */
 @media (prefers-reduced-motion: reduce) {
   .fx-fab::after, .fx-caret, .fx-spinner, .hero::before, .hero::after { animation: none; }
