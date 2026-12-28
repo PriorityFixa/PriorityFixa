@@ -81,7 +81,9 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   watched.forEach((s) => navIO.observe(s));
 
-  /* ---------- Prices count up when they come into view ---------- */
+  /* ---------- Prices count up when they come into view ----------
+     The real price stays in the page text; the moving number is drawn over it by CSS (data-fx-now),
+     so search engines and link previews never read a part-way price. */
   const fmt = new Intl.NumberFormat('en-KE');
   $$('.package-price').forEach((el) => {
     el.innerHTML = el.innerHTML.replace(/(\d[\d,]*)/, (m) => `<span class="fx-count" data-fx-to="${m.replace(/,/g, '')}">${m}</span>`);
@@ -100,12 +102,12 @@
         if (done) return;
         if (start === null) start = now;
         const k = Math.min(1, (now - start) / dur);
-        el.textContent = fmt.format(Math.round(end * (1 - Math.pow(1 - k, 4))));
+        el.dataset.fxNow = fmt.format(Math.round(end * (1 - Math.pow(1 - k, 4))));
         if (k < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
-      // Always end on the real price, even if the browser stops drawing frames part-way
-      setTimeout(() => { done = true; el.textContent = fmt.format(end); }, dur + 200);
+      // Always show the real price at the end, even if the browser stops drawing frames part-way
+      setTimeout(() => { done = true; delete el.dataset.fxNow; }, dur + 200);
     });
   }, { threshold: 0.6 });
   $$('.fx-count').forEach((el) => countIO.observe(el));
