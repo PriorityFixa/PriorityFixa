@@ -1,0 +1,24 @@
+/* Client feedback form. Loads after pages.css and reuses the site colours. */
+.tform[hidden], .tdone[hidden] { display: none; }
+.tfield { margin: 0 0 28px; padding: 0; border: 0; min-width: 0; }
+.tfield > label, .tfield > legend { display: block; margin-bottom: 10px; padding: 0; color: var(--white); font-size: 17px; font-weight: 600; line-height: 1.45; }
+.tfield > label span, .tfield > legend span { color: var(--muted); font-weight: 400; }
+.tform input[type="text"], .tform textarea { display: block; width: 100%; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 12px; background: var(--bg-three); color: var(--white); font: inherit; font-size: 17px; line-height: 1.5; }
+.tform textarea { resize: vertical; }
+.tform input[type="text"]:focus-visible, .tform textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.tchoices { display: flex; flex-wrap: wrap; gap: 10px; }
+.tstack { flex-direction: column; }
+.tchoices label { position: relative; display: block; cursor: pointer; }
+.tchoices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tchoices label span { display: flex; align-items: center; min-height: 48px; padding: 8px 18px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 12px; background: var(--bg-three); color: var(--white); font-size: 17px; }
+.trating label span { justify-content: center; min-width: 48px; }
+.tchoices input:checked + span { border-color: var(--orange-light); background: var(--orange-light); color: #14181f; font-weight: 600; }
+.tchoices input:focus-visible + span { outline: 3px solid var(--white); outline-offset: 2px; }
+.page-body .thint { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+.page-body .tstatus { margin: 14px 0 0; color: var(--white); }
+.tform button[disabled] { opacity: .65; cursor: wait; }
+.tdone:focus { outline: none; }
+.tform .btn { min-width: 160px; justify-content: center; font-size: 16px; }
+
+/* The floating buttons would cover the answer boxes on a phone. */
+.fx-fab, .fx-top { display: none !important; }
