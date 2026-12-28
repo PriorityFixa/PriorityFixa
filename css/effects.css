@@ -122,8 +122,52 @@
 }
 .fx-top.show { opacity: 1; translate: 0 0; pointer-events: auto; }
 
+/* ---------- Headline words (js/effects.js) ---------- */
+fx-word { display: inline-block; }
+
+/* ---------- Slow-moving light behind the hero ----------
+   Plain gradients that only move, so they stay light on phones. */
+.hero { position: relative; isolation: isolate; }
+.hero::before, .hero::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: max(720px, 62vw); aspect-ratio: 1; border-radius: 50%;
+}
+.hero::before {
+  top: -12%; right: -8%;
+  background: radial-gradient(closest-side, rgba(0, 140, 255, 0.26), rgba(0, 110, 255, 0.09) 55%, transparent);
+  animation: fx-drift-a 22s ease-in-out infinite alternate;
+}
+.hero::after {
+  width: max(560px, 46vw); bottom: 1%; left: 26%; /* stays inside the hero, so its glow is never cut off */
+  background: radial-gradient(closest-side, rgba(255, 122, 24, 0.17), rgba(255, 122, 24, 0.05) 55%, transparent);
+  animation: fx-drift-b 28s ease-in-out infinite alternate;
+}
+@keyframes fx-drift-a { to { transform: translate(-34%, 5%) scale(1.08); } }
+@keyframes fx-drift-b { to { transform: translate(34%, -16%) scale(0.9); } }
+
+/* ---------- Light that follows the mouse on package cards ---------- */
+.fx-spot { isolation: isolate; }
+.fx-spot::before, .fx-spot::after {
+  content: ""; position: absolute; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity 0.35s;
+}
+.fx-spot::before {
+  inset: 0; z-index: -1;
+  background: radial-gradient(420px circle at var(--fx-x, 50%) var(--fx-y, 0), rgba(0, 183, 255, 0.13), transparent 70%);
+}
+.fx-spot::after { /* the edge nearest the mouse lights up */
+  inset: -1px; padding: 1px;
+  background: radial-gradient(260px circle at var(--fx-x, 50%) var(--fx-y, 0), rgba(99, 216, 255, 0.85), transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.fx-spot.pricing-featured::before { background: radial-gradient(420px circle at var(--fx-x, 50%) var(--fx-y, 0), rgba(255, 122, 24, 0.17), transparent 70%); }
+.fx-spot.pricing-featured::after { background: radial-gradient(260px circle at var(--fx-x, 50%) var(--fx-y, 0), rgba(255, 155, 74, 0.95), transparent 75%); }
+.fx-spot:hover::before, .fx-spot:hover::after { opacity: 1; }
+
 /* ---------- Respect "reduce motion" ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .fx-fab::after, .fx-caret, .fx-spinner { animation: none; }
+  .fx-fab::after, .fx-caret, .fx-spinner, .hero::before, .hero::after { animation: none; }
   .fx-progress { display: none; }
 }
