@@ -124,8 +124,37 @@
         <div class="hero-photo">
           <img src="images/hero-market-seller.webp" srcset="images/hero-market-seller-small.webp 560w, images/hero-market-seller.webp 960w" sizes="(max-width: 900px) 76vw, 500px" alt="A smiling market seller checking a phone while a customer waits" width="960" height="960" fetchpriority="high">
           <p class="hero-note hero-note-top">You get an email for every order</p>
-          <p class="hero-note hero-note-bottom">Payment received</p>
-          <p class="photo-note">Stock photo, shown as an example.</p>
+        <!-- Checkout animation, run by js/effects.js -->
+        <div class="checkout-demo" role="img" aria-label="Example of the M-Pesa checkout on a phone">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <p class="phone-label">Your order</p>
+              <div class="phone-item">
+                <span>Leadership workshop<br><small>Standard ticket &times; 1</small></span>
+                <strong>KES 2,500</strong>
+              </div>
+              <div class="phone-item">
+                <span>1-to-1 coaching session</span>
+                <strong>KES 4,000</strong>
+              </div>
+              <div class="phone-total">
+                <span>Total</span>
+                <strong>KES 6,500</strong>
+              </div>
+              <div class="phone-field">
+                <small>M-Pesa phone number</small>
+                <span>07XX XXX XXX</span>
+              </div>
+              <div class="phone-pay">Pay with M-Pesa</div>
+              <div class="phone-done">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span>Payment received<br><small>Receipt number shown here</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+          <p class="photo-note">Stock photo. Prices shown are examples.</p>
         </div>
 
         <div class="hero-copy reveal">
@@ -281,7 +310,7 @@
     <section class="section samples-section" id="samples">
       <p class="tab">Working samples</p>
       <div class="container">
-        <div class="samples-intro">
+        <div class="samples-intro samples-intro-plain">
         <div class="section-heading center reveal">
           <h2>Try the checkout <em>yourself</em></h2>
           <p>
@@ -289,38 +318,6 @@
             different kinds of business. They run in test mode, so no real
             money is taken. Names and amounts in the pictures are made up.
           </p>
-        </div>
-
-        <!-- Checkout animation, run by js/effects.js -->
-        <div class="checkout-demo reveal delay" role="img" aria-label="Example of the M-Pesa checkout on a phone">
-          <div class="phone">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <p class="phone-label">Your order</p>
-              <div class="phone-item">
-                <span>Leadership workshop<br><small>Standard ticket &times; 1</small></span>
-                <strong>KES 2,500</strong>
-              </div>
-              <div class="phone-item">
-                <span>1-to-1 coaching session</span>
-                <strong>KES 4,000</strong>
-              </div>
-              <div class="phone-total">
-                <span>Total</span>
-                <strong>KES 6,500</strong>
-              </div>
-              <div class="phone-field">
-                <small>M-Pesa phone number</small>
-                <span>07XX XXX XXX</span>
-              </div>
-              <div class="phone-pay">Pay with M-Pesa</div>
-              <div class="phone-done">
-                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-                <span>Payment received<br><small>Receipt number shown here</small></span>
-              </div>
-            </div>
-          </div>
-          <p class="photo-note">Prices shown are examples.</p>
         </div>
         </div>
 

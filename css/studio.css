@@ -458,3 +458,13 @@
   .studio .package-price { font-size: 22px !important; }
   .studio .footer-links { gap: 4px 20px; }
 }
+
+/* ---------- Photo and checkout phone together in the hero ---------- */
+.studio .samples-intro-plain { display: block; }
+.studio .hero-photo .checkout-demo { position: absolute; right: -5%; bottom: 0; zoom: .68; }
+.studio .hero-photo .phone { width: 300px; max-width: none; box-shadow: 0 24px 50px rgba(8, 20, 47, .4); }
+@media (max-width: 1100px) { .studio .hero-photo .checkout-demo { zoom: .54; } }
+@media (max-width: 900px) { .studio .hero-photo .checkout-demo { right: -3%; bottom: -8px; zoom: .5; } }
+.studio .hero-photo .photo-note { max-width: 58%; text-align: left; }
+@media (max-width: 900px) { .studio .hero-photo .photo-note { max-width: 52%; } }
+@media (max-width: 380px) { .studio .hero-photo .checkout-demo { zoom: .4; } }
