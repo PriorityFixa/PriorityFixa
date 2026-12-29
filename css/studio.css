@@ -39,7 +39,7 @@
 
 /* ---------- Type (style.css forces its fonts, so these must too) ---------- */
 .studio .nowrap { white-space: nowrap; }
-.studio :is(p, li, span, small, a, nav, button, b, strong),
+.studio :is(p, li, span, small, a, nav, button, b, strong, label, legend, input, textarea),
 .studio .section-heading > p:last-child { font-family: var(--body) !important; }
 .studio :is(h1, h2, h3, h1 span, h2 span) {
   font-family: var(--head) !important;
@@ -468,3 +468,138 @@
 .studio .hero-photo .photo-note { max-width: 58%; text-align: left; }
 @media (max-width: 900px) { .studio .hero-photo .photo-note { max-width: 52%; } }
 @media (max-width: 380px) { .studio .hero-photo .checkout-demo { zoom: .4; } }
+
+/* ==========================================================================
+   Service, prices, privacy, terms and feedback pages: <body class="studio inner">
+   Each section is its own panel, two side by side where there is room.
+   Add "plain" for a page that reads as one document.
+   ========================================================================== */
+.inner {
+  /* css/pages.css, css/testimonial.css and style.css read these names */
+  --white: var(--ink);
+  --muted: var(--soft);
+  --line: rgba(8, 20, 47, .16);
+  --bg-three: #fff;
+  --blue-light: var(--ember);
+}
+.inner .page-hero,
+.inner .page-body > .container {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1360px;
+  margin-inline: auto;
+}
+.inner .page-hero { padding: 48px 0 64px; border-radius: var(--round); border-top-right-radius: 0; background: var(--cream); }
+.inner .page-hero > .container { width: calc(100% - 144px); }
+.inner .page-hero h1 { max-width: 20ch; margin: 0 0 22px; font-size: clamp(29px, 3.9vw, 54px); font-weight: 800; line-height: 1.04; text-transform: none; }
+.inner .page-hero .lead { max-width: 58ch; margin-bottom: 28px; font-size: 18px; line-height: 1.6; color: var(--ink); }
+.inner .page-actions { gap: 16px; }
+.inner .crumbs { margin-bottom: 28px; font-size: 15px; }
+.inner .crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+.inner .page-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: center; }
+.inner .hero-photo .photo-note { max-width: none; text-align: center; }
+.inner .hero-print { padding: 14px 14px 18px; border-radius: 4px; background: var(--paper); box-shadow: 0 16px 36px rgba(8, 20, 47, .2); transform: rotate(2deg); }
+.inner .hero-print img { width: 100%; height: auto; }
+.inner .hero-print .photo-note { margin-top: 14px; }
+
+/* the ticket animation is drawn for a dark background */
+.inner .event-hero { grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; }
+.inner .event-hero > :last-child { padding: 20px 10px 18px; border-radius: 24px; background: var(--ink); }
+.inner .event-hero-note { color: #c9d3ea; }
+
+.inner .page-body { padding: 12px 0 0; }
+.inner .page-body > .container { display: flex; flex-wrap: wrap; gap: 12px; }
+.inner .page-body .container > section {
+  flex: 1 1 calc(50% - 6px);
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 44px 48px;
+  border-radius: var(--round);
+  background: var(--cream);
+}
+.inner .page-body .container > section:nth-child(4n + 3) { background: var(--sun); }
+.inner .page-body .container > section:nth-child(4n) { background: var(--paper); }
+.inner .page-body .container > .trip,
+.inner .page-body .container > section:first-child { background: var(--sky); }
+.inner .page-body .container > :is(.trip, section:has(.table-wrap), section:has(.faq)) { flex-basis: 100%; padding: 56px 72px; }
+.inner .page-body .container > section:has(.faq) { background: var(--cream); }
+
+.inner .page-body h2 { font-size: clamp(22px, 2vw, 28px); font-weight: 800; line-height: 1.15; text-transform: none; }
+.inner .page-body :is(.trip, section:has(.faq)) h2 { font-size: clamp(25px, 2.9vw, 40px); line-height: 1.08; margin-bottom: 26px; }
+.inner .page-body :is(p, li, td) { color: var(--ink); line-height: 1.6; }
+.inner .page-body section > :is(p, ul):last-child { margin-bottom: 0; }
+.inner .page-body section > p { max-width: 70ch; }
+.inner .page-body li::marker { color: var(--ember); }
+.inner .page-body section a:not(.btn) { color: inherit; font-weight: 600; text-decoration-color: var(--ember); text-decoration-thickness: 2px; }
+.inner .page-body :is(th, td) { font-size: 17px; }
+
+/* questions */
+.inner .page-body .faq h3,
+.inner .page-body .faq summary h3 { font-family: var(--body) !important; font-stretch: normal; font-size: 19px; font-weight: 700; letter-spacing: 0; }
+.inner .page-body .faq > p { max-width: 70ch; }
+.inner .faq summary::after { color: var(--ember); }
+
+/* picture journeys */
+.inner .journey > li:not(:last-child) > .pay-phone::after { color: var(--ember); }
+.inner .pay-phone { border-color: transparent; }
+.inner .step-text b { background: var(--ink); color: #fff; }
+.inner .page-body .trip > .pay-note { color: inherit; }
+.inner .page-body .journey .pay-view .pay-btn { color: #fff; }
+.inner .page-body .journey .pay-view .wa-tap { color: #0a5cc2; }
+.inner .pay-tabs label { border: 2px solid var(--ink); background: var(--paper); font-size: 15px; }
+.inner .trip > input:nth-of-type(1):checked ~ .pay-tabs label:nth-child(1),
+.inner .trip > input:nth-of-type(2):checked ~ .pay-tabs label:nth-child(2),
+.inner .trip > input:nth-of-type(3):checked ~ .pay-tabs label:nth-child(3),
+.inner .trip > input:nth-of-type(4):checked ~ .pay-tabs label:nth-child(4),
+.inner .trip > input:nth-of-type(5):checked ~ .pay-tabs label:nth-child(5) { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+/* one-document pages */
+.plain .page-body > .container { display: block; }
+.plain .page-body .container > section,
+.plain .page-body .container > section:first-child { padding: 56px 72px; background: var(--paper); }
+.plain .page-body section > * { max-width: 70ch; }
+.plain .page-body h2 { margin-top: 36px; }
+.plain .page-body section > h2:first-child { margin-top: 0; }
+
+/* feedback form */
+.inner :is(.tform input[type="text"], .tform textarea, .tchoices label span) { border: 2px solid var(--ink); }
+.inner .tchoices input:checked + span { border-color: var(--ink); background: var(--ink); color: #fff; }
+.inner .tchoices input:focus-visible + span { outline-color: var(--ember); }
+
+@media (max-width: 1100px) {
+  .inner .page-hero > .container { width: calc(100% - 80px); }
+  .inner .page-hero-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; }
+  .inner .event-hero { grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; }
+  .inner .page-body .container > section { padding: 36px 32px; }
+  .inner .page-body .container > :is(.trip, section:has(.table-wrap), section:has(.faq)),
+  .plain .page-body .container > section:first-child { padding: 44px 40px; }
+}
+@media (max-width: 900px) {
+  .inner .page-hero,
+  .inner.studio .compact .page-hero { padding: 24px 0 40px; border-top-right-radius: var(--round); }
+  .inner .page-hero > .container { width: calc(100% - 40px); }
+  .inner .crumbs { margin-bottom: 18px; }
+  .inner .page-hero-grid, .inner .event-hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  /* the picture comes first here too */
+  .inner .page-hero-grid > :is(.hero-photo, .hero-print) { order: -1; }
+  .inner .page-hero-grid > .hero-photo { width: min(100%, 270px); min-width: 0; }
+  .inner .page-hero-grid > .hero-print { width: min(100%, 300px); margin: 6px auto 0; }
+  .inner .page-body { padding-top: 10px; }
+  .inner .page-body > .container { gap: 10px; }
+  .inner .page-body .container > section,
+  .inner .page-body .container > :is(.trip, section:has(.table-wrap), section:has(.faq)),
+  .plain .page-body .container > section:first-child { flex-basis: 100%; margin: 0; padding: 32px 20px; }
+}
+@media (max-width: 600px) {
+  .inner .page-actions .btn { width: 100%; padding: 0 16px; }
+  .inner .event-hero > :last-child { padding-inline: 0; }
+  .inner .pfr-cap { font-size: 21px; }
+  .inner .pay-screen { height: 256px; }
+  /* tables become short stacked blocks, so nothing is cut off */
+  .inner .page-body thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .inner .page-body :is(table, tbody, tr, tbody th, td) { display: block; }
+  .inner .page-body tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .inner .page-body :is(tbody th, td) { padding: 0; border: 0; font-size: 16px; }
+  .inner .page-body tbody th { margin-bottom: 4px; font-size: 18px; font-weight: 700; }
+  .inner .page-body td[data-label]::before { content: attr(data-label) ": "; }
+}
