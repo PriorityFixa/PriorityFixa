@@ -7,8 +7,6 @@
    selling a ticket type when it is full.
 ========================================================= */
 
-const ATTENDEE_STORAGE_KEY = "priorityfixa_attendee";
-
 /* Ticket prices and seats here are only a fallback. The real ones are in the
    Worker's CATALOGUE and are loaded by js/catalogue.js when the page opens. */
 const EVENTS = [
@@ -610,17 +608,17 @@ function renderTicketForm(container, event, tickets) {
                 <input type="number" id="ticket-qty" min="1" max="10" value="1" required>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-attendee>
                 <label for="reg-name">Full name</label>
                 <input type="text" id="reg-name" autocomplete="name" required>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-attendee>
                 <label for="reg-phone">Phone number</label>
                 <input type="tel" id="reg-phone" placeholder="07XXXXXXXX" autocomplete="tel" required>
             </div>
 
-            <div class="form-group full">
+            <div class="form-group full" data-attendee>
                 <label for="reg-email">Email address</label>
                 <input type="email" id="reg-email" autocomplete="email">
             </div>
@@ -678,6 +676,15 @@ function renderTicketForm(container, event, tickets) {
             ? `Continue to payment — ${formatPrice(total)}`
             : "Reserve free seat";
 
+        // Paid tickets collect these details once, on the checkout page.
+        form.querySelectorAll("[data-attendee]").forEach(group => {
+
+            const input = group.querySelector("input");
+
+            group.hidden = total > 0;
+            input.disabled = total > 0;
+        });
+
         form.querySelectorAll(".ticket-option").forEach(option => {
             option.classList.toggle(
                 "is-selected",
@@ -722,13 +729,6 @@ function renderTicketForm(container, event, tickets) {
                 price: ticket.price,
                 image: event.image
             }, quantity);
-
-            // Pre-fill the checkout form so the attendee does not type twice.
-            try {
-                sessionStorage.setItem(ATTENDEE_STORAGE_KEY, JSON.stringify(attendee));
-            } catch (error) {
-                console.warn("Could not save attendee details:", error);
-            }
 
             window.location.href = "checkout.html";
 

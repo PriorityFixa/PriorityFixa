@@ -200,7 +200,8 @@
         lastAdd = null;
       } else {
         bumpCount();
-        toast(now === 0 ? 'Your order is empty' : 'Removed from your order', 'info', 2000);
+        // After paying, the cart empties by itself: that is not news to the buyer
+        if (!$('.payment-status.success')) toast(now === 0 ? 'Your order is empty' : 'Removed from your order', 'info', 2000);
       }
     }).observe(count, { childList: true, characterData: true, subtree: true });
   }
