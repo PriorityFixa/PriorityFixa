@@ -144,6 +144,81 @@
     });
   }
 
+  /* ---------- Headline arrives word by word ----------
+     Words are wrapped only while they move, then the original heading is put
+     back, so search engines and screen readers always get the normal text. */
+  const headline = $('.hero h1');
+  if (headline && !reduceMotion && headline.animate) {
+    const original = headline.innerHTML;
+    const words = [];
+    const wrap = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === Node.ELEMENT_NODE) { wrap(child); return; }
+        if (child.nodeType !== Node.TEXT_NODE) return;
+        const parts = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part.trim()) { parts.append(part); return; }
+          const word = document.createElement('fx-word'); // not a span: style.css colours those orange
+          word.textContent = part;
+          words.push(word);
+          parts.append(word);
+        });
+        child.replaceWith(parts);
+      });
+    };
+    wrap(headline);
+    const moves = words.map((word, n) => word.animate(
+      [{ opacity: 0, transform: 'translateY(0.55em)' }, { opacity: 1, transform: 'none' }],
+      { duration: 750, delay: 120 + n * 75, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+    ));
+    Promise.allSettled(moves.map((move) => move.finished)).then(() => { headline.innerHTML = original; });
+  }
+
+  /* ---------- Soft light follows the mouse across the package cards ---------- */
+  if (canHover && !reduceMotion) {
+    $$('.pricing-card').forEach((card) => {
+      card.classList.add('fx-spot');
+      card.addEventListener('pointermove', (e) => {
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--fx-x', `${(e.clientX - box.left).toFixed(0)}px`);
+        card.style.setProperty('--fx-y', `${(e.clientY - box.top).toFixed(0)}px`);
+      });
+    });
+  }
+
+  /* ---------- Online shop video ----------
+     Loads and plays only while it is on screen. Visitors can pause it, and it
+     waits for a tap if their device asks for less motion or less data. */
+  const shopVideo = $('.shop-video video');
+  if (shopVideo && 'IntersectionObserver' in window) {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    let wanted = !reduceMotion && !saveData;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'shop-video-toggle';
+    const icon = document.createElement('i');
+    icon.setAttribute('aria-hidden', 'true');
+    toggle.append(icon);
+    const label = () => {
+      icon.className = `fa-solid ${shopVideo.paused ? 'fa-play' : 'fa-pause'}`;
+      toggle.setAttribute('aria-label', shopVideo.paused ? 'Play video' : 'Pause video');
+    };
+    const play = () => shopVideo.play().catch(label); // some phones block it in low-power mode
+    shopVideo.removeAttribute('controls');
+    shopVideo.muted = true;
+    shopVideo.after(toggle);
+    ['play', 'pause'].forEach((type) => shopVideo.addEventListener(type, label));
+    toggle.addEventListener('click', () => {
+      wanted = shopVideo.paused;
+      if (wanted) play(); else shopVideo.pause();
+    });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) shopVideo.pause();
+      else if (wanted) play();
+    }, { threshold: 0.35 }).observe(shopVideo);
+    label();
+  }
+
   /* ---------- Phone floats gently ---------- */
   const phone = $('.phone');
   if (phone && !reduceMotion && phone.animate) {

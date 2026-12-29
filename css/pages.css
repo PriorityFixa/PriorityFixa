@@ -142,3 +142,19 @@
   .step-text { gap: 8px; margin-top: 10px; }
   .step-text b { width: 24px; height: 24px; }
 }
+
+/* WhatsApp chat screens: customer retention page and homepage section */
+.pay-view.wa-view { gap: 6px; padding: 12px 10px; background: #e6ece8; }
+.pay-view.wa-view p, .page-body .journey .wa-view p { margin: 0; padding: 7px 10px; font-size: 13px; line-height: 1.35; color: #14181f; }
+.pay-view.wa-view .wa-in, .pay-view.wa-view .wa-tap { margin-right: 14px; border-radius: 10px; background: #fff; }
+.page-body .journey .wa-view .wa-in, .page-body .journey .wa-view .wa-tap { margin-right: 10px; }
+.pay-view.wa-view .wa-tap, .page-body .journey .wa-view .wa-tap { color: #0a5cc2; font-weight: 600; text-align: center; }
+.pay-view.wa-view .wa-out { align-self: flex-end; border-radius: 10px; background: #c9f2d9; }
+.pay-view.wa-view .wa-day, .page-body .journey .wa-view .wa-day { padding: 2px 0; color: #4a5560; font-size: 12px; text-align: center; }
+.wa-demo { width: 100%; max-width: 340px; margin: 0 auto; }
+.wa-demo .pay-screen { height: auto; }
+.wa-demo .pay-view.wa-view { gap: 8px; padding: 18px 14px; }
+.wa-demo .pay-view.wa-view p:not(.wa-day) { padding: 10px 12px; font-size: 15px; }
+.wa-demo .photo-note { margin-top: 12px; text-align: center; }
+.retention-video { display: block; width: 100%; max-width: 340px; height: auto; margin-bottom: 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 20px; background: #0b1630; }
+.page-body .retention-video + .pay-note { color: var(--muted); font-size: 14px; }
