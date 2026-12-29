@@ -237,3 +237,28 @@ body:has(.payment-status) .checkout-steps li.step-details, body:has(.payment-sta
     .main-nav { display: flex; }
     .main-nav a:not([href="../index.html"]) { display: none; }
 }
+
+/* Motion: colours and phone extras for the add-on in effects.css and effects.js */
+:root { --fx-accent: 224, 100, 0; }
+.fx-progress span { background: var(--md-amber); }
+.fx-toast { background: var(--md-deep); font-family: var(--font); }
+.next-event-section { animation: md-enter .6s cubic-bezier(.05, .7, .1, 1) both; }
+.next-event-media { overflow: hidden; }
+.next-event-media img, .event-image { transition: scale .5s cubic-bezier(.2, 0, 0, 1); }
+.next-event-bar span { transform-origin: 0 50%; animation: md-grow 1s .3s cubic-bezier(.2, 0, 0, 1) both; }
+.event-card.chip-in { animation: md-enter .35s cubic-bezier(.05, .7, .1, 1); }
+.nav-bar .pop { animation: fx-bump .5s; }
+.chips span, .ticket-option, .btn { transition: background .2s, border-color .2s, color .2s; }
+@media (hover: hover) { .event-card:hover .event-image, .next-event-card:hover img { scale: 1.04; } }
+@keyframes md-enter { from { opacity: 0; translate: 0 24px; } }
+@keyframes md-grow { from { transform: scaleX(0); } }
+@keyframes md-up { from { translate: 0 100%; } }
+@media (max-width: 760px) {
+    .fx-toasts { bottom: 96px; }
+    .buy-bar:not([hidden]) { animation: md-up .35s cubic-bezier(.05, .7, .1, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .next-event-section, .next-event-bar span, .event-card.chip-in, .nav-bar .pop, .buy-bar:not([hidden]) { animation: none; }
+    .next-event-media img, .event-image { transition: none; }
+    .event-card:hover .event-image, .next-event-card:hover img { scale: none; }
+}

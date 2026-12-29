@@ -15,7 +15,11 @@
         const list = document.getElementById("upcoming-events-list");
         if (!list) return;
         const events = EVENTS.filter(e => !isPastEvent(e)).sort((a, b) => a.date.localeCompare(b.date));
-        list.querySelectorAll(".event-card").forEach((card, i) => { card.hidden = !matches(events[i]); });
+        list.querySelectorAll(".event-card").forEach((card, i) => { 
+            const show = matches(events[i]);
+            card.classList.toggle("chip-in", show && card.hidden);   // only cards that just came back
+            card.hidden = !show;
+        });
         document.getElementById("chip-note").textContent = events.some(matches) ? "" : "No upcoming events of this kind yet.";
     }
 
@@ -50,7 +54,9 @@
         const b = document.querySelector(".nav-bar b");
         if (!b) return;
         const n = getCart().reduce((s, i) => s + Number(i.quantity), 0);
+        const grew = n > Number(b.dataset.n);
         b.textContent = b.dataset.n = n;
+        if (grew) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
     }
 
     let watcher;
