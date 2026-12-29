@@ -8,10 +8,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <!-- Motion add-on: animations only, no layout changes -->
-    <link rel="stylesheet" href="css/effects.css">
+    <!-- Google Material 3 look: brand colours are at the top of this file -->
+    <link rel="stylesheet" href="css/material.css">
 
     <script src="config/business.js"></script>
     <script src="config/branding.js"></script>
@@ -20,8 +20,8 @@
     <script src="js/site.js"></script>
     <script src="js/whatsapp.js"></script>
     <script src="js/catalogue.js"></script>
-    <!-- Motion add-on (runs after the page is read; only watches and animates) -->
-    <script src="js/effects.js" defer></script>
+    <!-- Filter chips, bottom menu on phones and the ticket bar -->
+    <script src="js/material.js"></script>
 </head>
 <body>
 
@@ -32,7 +32,7 @@
         <nav class="main-nav">
             <a href="../index.html">&larr; All options</a>
             <a href="index.html#upcoming">Events</a>
-            <a href="cart.html">Cart <span id="cart-count">0</span></a>
+            <a href="cart.html"><span class="mi" style="--i:var(--i-cart)"></span>Cart <span id="cart-count">0</span></a>
             <a href="https://wa.me/254739685458" class="btn add-to-cart">WhatsApp</a>
         </nav>
     </header>
