@@ -232,10 +232,12 @@ body:has(.payment-status) .checkout-steps li.step-details, body:has(.payment-sta
 
 /* Name, phone and email show only for free tickets; paid tickets ask for them once, at checkout. */
 .form-group[hidden] { display: none; }
-/* Phone: the bottom bar covers Events, Cart and WhatsApp, so the top bar keeps only the way back to the samples. */
+/* Phone: the bottom bar covers Events, Cart and WhatsApp, so the top bar keeps the way back to the samples
+   and the cart number, which must stay visible when a ticket is added. */
 @media (max-width: 760px) {
     .main-nav { display: flex; }
-    .main-nav a:not([href="../index.html"]) { display: none; }
+    .main-nav a:not([href="../index.html"], [href="cart.html"]) { display: none; }
+    .main-nav a[href="cart.html"] { gap: 4px; margin-right: -8px; padding: 0 8px; font-size: 0; }   /* icon and number only */
 }
 
 /* Motion: colours and phone extras for the add-on in effects.css and effects.js */
