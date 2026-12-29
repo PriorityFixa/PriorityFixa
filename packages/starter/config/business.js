@@ -5,11 +5,11 @@
 
 const BUSINESS_CONFIG = {
 
-    name: "Amani Wanjiru — Speaker & Executive Coach",
+    name: "Amani Mwangi — Speaker & Executive Coach",
 
     tagline: "Helping leaders find their voice",
 
-    email: "hello@amaniwanjiru.co.ke",
+    email: "hello@example.co.ke",
 
     phone: "0712345678",
 
