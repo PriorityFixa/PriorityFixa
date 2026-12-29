@@ -11,7 +11,7 @@
   <meta name="description" content="Website design in Nairobi with M-Pesa payments built in, for coaches, trainers, events, schools, churches and small shops in Kenya. See working samples.">
   <link rel="canonical" href="https://priorityfixa.com/">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#020b20">
+  <meta name="theme-color" content="#12306b">
 
   <meta property="og:title" content="Website Design with M-Pesa Payments in Kenya | PriorityFixa">
   <meta property="og:description" content="Websites that take M-Pesa payments for coaches, trainers, speakers and events. Built in Nairobi.">
@@ -25,10 +25,11 @@
 
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Fonts: Source Serif 4 for headings, IBM Plex Sans for text -->
+  <!-- Fonts: Archivo (wide) for headings, Playfair Display italic for the accent words,
+       DM Sans for text, Caveat for the handwritten notes on pictures -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Caveat:wght@600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700&display=swap">
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -37,6 +38,8 @@
   <!-- Motion and automation add-on: loads after your stylesheet and does not change its colours or layout -->
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/pages.css">
+  <!-- Homepage look: coloured panels with folder tabs. Load last. -->
+  <link rel="stylesheet" href="css/studio.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,9 +86,7 @@
   </script>
 </head>
 
-<body>
-
-  <div class="page-glow glow-one" aria-hidden="true"></div>
+<body class="studio">
 
   <!-- HEADER -->
   <header class="site-header" id="top">
@@ -118,39 +119,13 @@
     <section class="hero section" id="home">
       <div class="container hero-grid">
 
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Websites and M-Pesa checkout &middot; Nairobi, Kenya</p>
-
-          <h1>Website design and <span class="nowrap">M-Pesa</span> payment systems for <span>Kenyan businesses.</span></h1>
-
-          <p class="hero-text">
-            Sell your sessions, courses and event tickets on one page.
-            People pay with M-Pesa on their phone, the money goes straight
-            to your Paybill or Till, and you get an email for every order.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#samples" class="btn btn-primary">
-              Try a working sample
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="#contact" class="btn btn-outline">
-              Talk to us
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <ul class="hero-facts">
-            <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> M-Pesa prompt on the buyer's phone</li>
-            <li><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Paid into your own Paybill, Till or Paystack</li>
-            <li><i class="fa-solid fa-ticket" aria-hidden="true"></i> Event tickets emailed with a QR code</li>
-          </ul>
-        </div>
-
-        <!-- Hero visual: the checkout from the Speakers sample.
-             You can swap this for a real phone screenshot:
-             <img src="images/checkout-phone.png" alt="M-Pesa checkout on a phone"> -->
-        <div class="hero-visual reveal delay" role="img" aria-label="Example of the M-Pesa checkout on a phone">
+        <!-- Opening picture. To use your own photo: upload a square one to the images folder
+             and change src, srcset and alt. -->
+        <div class="hero-photo">
+          <img src="images/hero-market-seller.webp" srcset="images/hero-market-seller-small.webp 560w, images/hero-market-seller.webp 960w" sizes="(max-width: 900px) 76vw, 500px" alt="A smiling market seller checking a phone while a customer waits" width="960" height="960" fetchpriority="high">
+          <p class="hero-note hero-note-top">You get an email for every order</p>
+        <!-- Checkout animation, run by js/effects.js -->
+        <div class="checkout-demo" role="img" aria-label="Example of the M-Pesa checkout on a phone">
           <div class="phone">
             <div class="phone-notch"></div>
             <div class="phone-screen">
@@ -178,7 +153,37 @@
               </div>
             </div>
           </div>
-          <p class="hero-visual-note">Prices shown are examples.</p>
+        </div>
+          <p class="photo-note">Stock photo. Prices shown are examples.</p>
+        </div>
+
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Websites and M-Pesa checkout &middot; Nairobi, Kenya</p>
+
+          <h1>Website design and <span class="nowrap">M-Pesa</span> payment systems for <em>Kenyan businesses.</em></h1>
+
+          <p class="hero-text">
+            Sell your sessions, courses and event tickets on one page.
+            People pay with M-Pesa on their phone, the money goes straight
+            to your Paybill or Till, and you get an email for every order.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#samples" class="btn btn-primary">
+              Try a working sample
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              Talk to us
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <ul class="hero-facts">
+            <li><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> M-Pesa prompt on the buyer's phone</li>
+            <li><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Paid into your own Paybill, Till or Paystack</li>
+            <li><i class="fa-solid fa-ticket" aria-hidden="true"></i> Event tickets emailed with a QR code</li>
+          </ul>
         </div>
 
       </div>
@@ -187,10 +192,10 @@
 
     <!-- SERVICES -->
     <section class="section" id="services">
+      <p class="tab">What we build</p>
       <div class="container">
         <div class="section-heading center reveal">
-          <p class="eyebrow">What we build</p>
-          <h2>Four things, done properly</h2>
+          <h2>Four things, <em>done properly</em></h2>
           <p>
             Most clients start with a website and add payments when they
             are ready. Everything works on a phone, because that is where
@@ -210,7 +215,7 @@
           </article>
 
           <article class="service-card featured reveal delay-1">
-            <img class="service-photo" src="images/photo-market-phone.webp" alt="A market seller using a phone while a customer waits" width="640" height="400" loading="lazy">
+            <img class="service-photo" src="images/photo-phone-hands.webp" alt="Hands holding a phone at a market stall" width="640" height="400" loading="lazy">
             <h3>M-Pesa checkout</h3>
             <p>
               People pay for sessions, courses, downloads, deposits or
@@ -248,14 +253,14 @@
 
     <!-- ONLINE SHOP VIDEO -->
     <section class="section shop-video-section" id="online-shop">
+      <p class="tab">Online shops</p>
       <div class="container shop-video-grid">
         <div class="shop-video reveal">
           <video src="videos/online-shop.mp4" poster="images/online-shop-poster.webp" width="1200" height="900" muted loop playsinline controls preload="none" aria-label="Animation: a customer adds vegetables to a cart on his phone and pays KES 250, and the seller's phone shows the money received"></video>
         </div>
 
         <div class="shop-video-copy reveal delay-1">
-          <p class="eyebrow">Online shops</p>
-          <h2>We can build this for your business</h2>
+          <h2>We can build this for <em>your business</em></h2>
           <p>
             Customers pick what they need, add it to the cart and pay by
             M-Pesa. You see the order and the payment on your phone.
@@ -271,10 +276,10 @@
 
     <!-- CUSTOMER RETENTION -->
     <section class="section" id="customer-retention">
+      <p class="tab">Business automation</p>
       <div class="container shop-video-grid">
         <div class="shop-video-copy reveal">
-          <p class="eyebrow">Business automation</p>
-          <h2>Bring customers back with WhatsApp</h2>
+          <h2>Bring customers back <em>with WhatsApp</em></h2>
           <p>
             After a customer pays by M-Pesa, WhatsApp thanks them, reminds
             them when their next visit is due and lets them book it in
@@ -303,15 +308,17 @@
 
     <!-- SAMPLES -->
     <section class="section samples-section" id="samples">
+      <p class="tab">Working samples</p>
       <div class="container">
+        <div class="samples-intro samples-intro-plain">
         <div class="section-heading center reveal">
-          <p class="eyebrow">Working samples</p>
-          <h2>Try the checkout yourself</h2>
+          <h2>Try the checkout <em>yourself</em></h2>
           <p>
             These are demo sites we built to show how payments work for
             different kinds of business. They run in test mode, so no real
             money is taken. Names and amounts in the pictures are made up.
           </p>
+        </div>
         </div>
 
         <div class="samples-grid">
@@ -319,7 +326,7 @@
             <img class="sample-screen" src="images/demo-mpesa-checkout.webp" alt="Demo checkout: a coaching session for KES 4,000, paid with an M-Pesa phone number" width="680" height="510" loading="lazy">
             <span class="sample-tag">Start here</span>
             <h3>Speakers, coaches and trainers</h3>
-            <p>One page for your events, sessions, courses, downloads and booking deposits, all paid by M-Pesa.</p>
+            <p>One page for your events, sessions, courses, downloads and booking deposits, all paid by <span class="nowrap">M-Pesa.</span></p>
             <span class="sample-link">Open sample <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
           </a>
 
@@ -354,10 +361,10 @@
 
     <!-- CLIENT WORK -->
     <section class="section featured-projects" id="work">
+      <p class="tab">Client work</p>
       <div class="container">
         <div class="section-heading center reveal">
-          <p class="eyebrow">Client work</p>
-          <h2>Recent websites</h2>
+          <h2>Recent <em>websites</em></h2>
         </div>
 
         <!-- Empowered Teachers Forum -->
@@ -454,10 +461,10 @@
 
     <!-- PROCESS -->
     <section class="section process-section" id="process">
+      <p class="tab">How it works</p>
       <div class="container">
         <div class="section-heading center reveal">
-          <p class="eyebrow">How it works</p>
-          <h2>From first chat to a live site</h2>
+          <h2>From first chat to <em>a live site</em></h2>
         </div>
 
         <div class="process-line">
@@ -488,10 +495,10 @@
 
     <!-- PACKAGES -->
     <section class="section packages-section" id="packages">
+      <p class="tab">Prices</p>
       <div class="container">
         <div class="section-heading center reveal">
-          <p class="eyebrow">Prices</p>
-          <h2>Pick where to start</h2>
+          <h2>Pick where <em>to start</em></h2>
           <p>
             Start with a simple website, then add payments and
             registration when you need them.
@@ -612,6 +619,7 @@
 
     <!-- ABOUT -->
     <section class="section about-section" id="about">
+      <p class="tab">About</p>
       <div class="container about-grid">
 
         <div class="about-person reveal">
@@ -622,8 +630,7 @@
         </div>
 
         <div class="about-copy reveal delay-1">
-          <p class="eyebrow">About</p>
-          <h2>Built in Nairobi</h2>
+          <h2>Built in <em>Nairobi</em></h2>
           <p>
             PriorityFixa builds websites and payment systems for people who
             sell their time and skills. You deal directly with the people
@@ -651,10 +658,10 @@
 
     <!-- CONTACT -->
     <section class="section cta-section" id="contact">
+      <p class="tab">Contact</p>
       <div class="container cta-box reveal">
         <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Tell us what you want to sell</h2>
+          <h2>Tell us what you <em>want to sell</em></h2>
           <p>
             Send a WhatsApp message or an email. We usually reply within
             one working day.
