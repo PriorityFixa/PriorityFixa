@@ -730,7 +730,18 @@ function renderTicketForm(container, event, tickets) {
                 image: event.image
             }, quantity);
 
-            window.location.href = "checkout.html";
+            // Let the buyer see the ticket land in the cart before moving on.
+            const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Added to cart";
+
+            window.addEventListener("pageshow", () => {
+                submitButton.disabled = false;
+                updateLabel();
+            }, { once: true });
+
+            setTimeout(() => { window.location.href = "checkout.html"; }, calm ? 0 : 1300);
 
             return;
         }
