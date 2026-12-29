@@ -436,7 +436,7 @@
   .studio .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .studio .hero-photo { order: 0; width: min(100%, 340px, 42svh); min-width: 250px; margin: 0 auto; }
   .studio .hero-note { padding: 7px 13px; font-size: 20px !important; }
-  .studio .hero-note-top { right: -2%; max-width: 150px; }
+  .studio .hero-note-top { right: -2%; max-width: 150px; padding-top: 14px; }
   .studio .hero-note-bottom { left: 0; }
   .studio .hero-photo .photo-note { margin-top: 10px; font-size: 13px; }
   .studio #samples .tab { left: auto; right: 24px; }
