@@ -156,3 +156,5 @@
 .wa-demo .pay-view.wa-view { gap: 8px; padding: 18px 14px; }
 .wa-demo .pay-view.wa-view p:not(.wa-day) { padding: 10px 12px; font-size: 15px; }
 .wa-demo .photo-note { margin-top: 12px; text-align: center; }
+.retention-video { display: block; width: 100%; max-width: 340px; height: auto; margin-bottom: 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 20px; background: #0b1630; }
+.page-body .retention-video + .pay-note { color: var(--muted); font-size: 14px; }
