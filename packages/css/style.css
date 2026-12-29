@@ -353,3 +353,46 @@ body { letter-spacing: -0.005em; }
     .package-list .package { transition: none; }
     .package-list .package:hover { transform: none; }
 }
+
+
+/* =========================================================
+   Main website colours and type, so this page matches priorityfixa.com
+   ========================================================= */
+:root {
+    --ink: #08142f;
+    --muted: #41506e;
+    --bg: #f7f0e3;
+    --surface: #cfe4ff;
+    --accent: #b93c06;
+    --font: "DM Sans", Arial, sans-serif;
+}
+.site-header { background: #12306b; }
+.onepage-section h1, .onepage-section h2, .package strong {
+    font-family: "Archivo", "Arial Black", Arial, sans-serif;
+    font-stretch: 125%;
+    font-weight: 800;
+}
+.package-list .package:nth-child(1) { background: #12306b; }
+.package-list .package:nth-child(1):hover { background: #0e2658; }
+.package-list .package:nth-child(2) { background: #ffc34d; }
+.package-list .package:nth-child(2):hover { background: #ffb930; }
+.package-list .package:nth-child(3) { background: #cfe4ff; }
+.package-list .package:nth-child(3):hover { background: #bcd9ff; }
+.package-list .package:nth-child(4) { background: #ff8a2b; }
+.package-list .package:nth-child(4):hover { background: #ff7d14; }
+.package-list .package:nth-child(n+2) small { opacity: 1; }
+.badge { background: #ff8a2b; color: #08142f; }
+.package .price { font-size: 17px; font-weight: 700; }
+.package::after { margin-top: auto; }
+.lead { margin-bottom: 14px; }
+.test-note {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border-left: 4px solid #ff8a2b;
+    background: #fffbf3;
+    font-size: 15px;
+}
+.other a { color: var(--accent); text-decoration: underline; }
+.site-footer { background: #12306b; color: rgba(255, 255, 255, 0.8); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
+.footer-links a { padding: 6px 0; color: #fff; text-decoration: underline; }
