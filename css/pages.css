@@ -158,3 +158,12 @@
 .wa-demo .photo-note { margin-top: 12px; text-align: center; }
 .retention-video { display: block; width: 100%; max-width: 340px; height: auto; margin-bottom: 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 20px; background: #0b1630; }
 .page-body .retention-video + .pay-note { color: var(--muted); font-size: 14px; }
+
+/* Paybill or Till guide: three phones to compare, not steps, so no arrows */
+.page-body .faq ~ .pay-note { margin-top: 24px; font-size: 14px; }
+.page-body .pay-compare { grid-template-columns: repeat(3, minmax(0, 240px)); justify-content: space-between; }
+.page-body .pay-compare > li > .pay-phone::after { content: none; }
+@media (max-width: 700px) {
+  .page-body .pay-compare { grid-template-columns: 1fr; }
+  .page-body .pay-compare > li { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 14px; align-items: center; }
+}
